@@ -1,0 +1,39 @@
+name: OSSF Scorecard
+
+# A18 — mede a postura de segurança da cadeia de suprimentos
+# (branch protection, dependências fixadas, CI, etc.).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  scorecard:
+    name: Scorecard
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      id-token: write
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: OSSF Scorecard
+        # SHA do COMMIT da v2.4.2 (05b42c6...), não do objeto da tag anotada
+        # (f2ea147...): o webapp do Scorecard rejeita "imposter commit" quando
+        # o SHA é o da tag e não o do commit. Verificado via API em 07/12/2026.
+        uses: ossf/scorecard-action@05b42c624433fc40578a4040d5cf5e36ddca8cde # v2.4.2
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true

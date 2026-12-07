@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  /* Identidade visual própria do Phishing Sim — isca, alerta, jogo.
+     NUNCA o navy/teal/âmbar da Armadaine; NUNCA paleta de outro projeto. */
+  --color-terra-950: #2b0e04;
+  --color-terra-900: #431407;
+  --color-terra-800: #7c2d12;
+  --color-terra-700: #9a3412;
+  --color-terra-600: #c2410c;
+  --color-terra-500: #ea580c;
+  --color-amber-brand: #fbbf24;
+  --color-amber-deep: #d97706;
+  --color-cream: #fffbeb;
+  --color-cream-2: #fef3c7;
+  --color-cream-3: #fde68a;
+  --color-ink: #292524;
+
+  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-cream);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(251, 191, 36, 0.22), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(124, 45, 18, 0.14), transparent 55%),
+    var(--color-cream);
+  min-height: 100vh;
+}
+
+/* Padrão de pontos sutil — textura de "radar" no fundo das telas. */
+.dot-grid {
+  background-image: radial-gradient(rgba(124, 45, 18, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Animações do jogo (desligadas com prefers-reduced-motion — ver abaixo). */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes combo-flame {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.12) rotate(2deg); }
+}
+@keyframes sweep-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.anim-rise { animation: rise-in 0.45s ease-out both; }
+.anim-pop { animation: pop-in 0.35s ease-out both; }
+.anim-shake { animation: shake-x 0.45s ease-in-out both; }
+.anim-float { animation: float-y 3.2s ease-in-out infinite; }
+.anim-combo { animation: combo-flame 0.9s ease-in-out infinite; }
+.anim-sweep { animation: sweep-spin 4s linear infinite; transform-origin: center; }
+
+/* Cartão da mensagem: inclinação 3D suave que segue o ponteiro (JS). */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+/* Bolha de chat (WhatsApp/SMS): cauda via clip-path, sem imagem externa. */
+.bubble-tail {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 62%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .anim-pop, .anim-shake, .anim-float, .anim-combo, .anim-sweep {
+    animation: none;
+  }
+  .tilt-card {
+    transition: none;
+  }
+}

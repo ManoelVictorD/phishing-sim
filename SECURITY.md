@@ -1,0 +1,63 @@
+# Política de segurança
+
+## Versões suportadas
+
+| Versão | Suporte |
+| ------ | ------- |
+| 1.x    | ✅      |
+
+## Reportando uma vulnerabilidade
+
+Encontrou um problema de segurança? **Não abra uma issue pública.**
+
+Envie um e-mail para **victorduarterabelo@gmail.com** com o assunto
+`[phishing-sim] Vulnerabilidade de segurança` e inclua:
+
+- descrição do problema e o impacto estimado;
+- passos para reproduzir;
+- versão/commit afetado (se souber).
+
+Você receberá uma confirmação em até 5 dias úteis. A divulgação coordenada é
+o padrão: a correção sai primeiro, os detalhes depois.
+
+## Escopo de segurança deste projeto
+
+O Phishing Sim é um jogo 100% local (sem backend, sem conta, sem dado pessoal):
+
+- nenhum dado sai do navegador — os recordes e o relatório da empresa ficam
+  em `localStorage`, validados com Zod em toda leitura (dado corrompido vira
+  vazio, nunca quebra o jogo);
+- os casos de golpe são educativos (ensinam a RECONHECER, não a aplicar) e os
+  links aparecem como texto — nunca como `<a>` clicável;
+- não há segredos, chaves ou credenciais no código, no histórico ou nos logs;
+- a interface é construída com React (o texto é escapado por padrão — sem
+  `dangerouslySetInnerHTML`, sem `innerHTML`, sem `eval`);
+- Content Security Policy via `<meta>` no `index.html` (`connect-src 'none'`:
+  o jogo não faz nenhuma requisição de rede);
+- dependências auditadas no CI (`npm audit`) e atualizadas pelo Dependabot;
+- varredura de segredos no histórico completo (Gitleaks) e de
+  vulnerabilidades (Trivy) em toda execução do CI;
+- SAST (Semgrep) com envio de SARIF ao code scanning do GitHub.
+
+## Conteúdo educativo
+
+O jogo é material **educativo**. Os casos de golpe são adaptações de golpes
+reais que circularam no Brasil — remetentes, valores e links foram adaptados
+e nenhum dado pessoal real aparece no jogo. As mensagens legítimas são
+padrões típicos de bancos, lojas e órgãos públicos, sem dado real. As fontes
+dos números citados (GASA 2026) estão no README.
+
+## Plano de resposta a incidente (A26)
+
+Se uma vulnerabilidade ou incidente for encontrado:
+
+1. **Quem age:** o mantenedor (Manoel Victor Duarte).
+2. **Conter:** remover o conteúdo afetado ou desativar o recurso (o jogo é
+   estático — um novo deploy no Pages resolve em minutos); se houver segredo
+   vazado (não há segredo neste projeto), revogar e rotacionar imediatamente.
+3. **Prazo:** P0 (execução de código, vazamento de dado) em até 24h; demais
+   em até 7 dias.
+4. **Comunicar:** aviso no README/CHANGELOG; se houver usuário afetado (não
+   há dado de usuário neste projeto), comunicar pelo canal público do repositório.
+5. **Registrar:** post-mortem curto no THREAT-MODEL (seção de incidentes) e
+   teste de regressão na suíte.

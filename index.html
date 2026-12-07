@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Phishing Sim — jogo de treino anti-golpe em pt-BR: receba mensagens de WhatsApp, SMS e e-mail e aprenda a reconhecer fraudes jogando. Offline, grátis, sem conta."
+    />
+    <meta name="theme-color" content="#7c2d12" />
+    <!--
+      CSP via <meta>: o GitHub Pages não permite cabeçalhos customizados.
+      O jogo é 100% local: não carrega script, fonte ou imagem de terceiros
+      e não faz nenhuma requisição de rede. As fontes são auto-hospedadas
+      (@fontsource) e os ícones são arquivos locais.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+    />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>Phishing Sim — treine o olho contra golpes</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="font-family: sans-serif; padding: 2rem; text-align: center">
+        O Phishing Sim precisa de JavaScript para funcionar — todos os seus dados ficam no seu
+        aparelho.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
