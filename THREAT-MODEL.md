@@ -75,20 +75,20 @@ Vetores tentados (todos na suíte, seções "teste adversário"):
 | Item | Resultado | Evidência / motivo |
 |---|---|---|
 | A1 Nenhum segredo no código | PASSA | Gitleaks no CI (histórico completo); secret scanning + push protection a habilitar após o push inicial |
-| A2 Dependências sem HIGH/CRITICAL | PASSA | `npm audit --audit-level=high` no CI; verificação local 07/12: ver §7 |
+| A2 Dependências sem HIGH/CRITICAL | PASSA | `npm audit --audit-level=high` no CI; Trivy local 07/12 (incl. devDeps): 0 HIGH/CRITICAL; 3 alertas MEDIUM abertos no Dependabot (só build/lint — ver §7 #5) |
 | A3 SAST bloqueante | PASSA | Semgrep `--severity ERROR --error` no CI |
-| A4 Dependabot alerts + security updates | PENDENTE | A habilitar via API após o push inicial (ver §7) |
-| A5 Secret scanning + push protection | PENDENTE | A habilitar via API após o push inicial (ver §7) |
+| A4 Dependabot alerts + security updates | PASSA | Habilitado via API em 07/12/2026; endpoint de alerts retorna 200; security updates `enabled` |
+| A5 Secret scanning + push protection | PASSA | Habilitado via API em 07/12/2026; ambos `enabled`; 0 alertas de secret scanning |
 | A6 HTTPS em tudo | PASSA com exceção registrada | Ver §6 — os únicos `http://` do repo estão neste documento, citando o URL real do golpe da TIM como documentação; os casos usam o domínio sem esquema (`accdntlm.site/tim`), nunca buscado; CSP `connect-src 'none'` |
 | A7 Security headers (Pages) | PASSA | CSP via `<meta>` no `index.html`; nenhuma dependência externa (sem SRI a aplicar — nada de terceiro) |
 | A8 Erro sem vazar informação | PASSA | Mensagens genéricas; sem stack trace exposto |
 | A9 Validação de entrada | PASSA | Zod (`schemas.ts`, `records.ts`, `company.ts`); testes de entrada inválida |
 | A10 Resiliência a inconsistência | PASSA | localStorage corrompido → vazio; baralho vazio → tela de erro; storage indisponível → continua; testes na suíte |
 | A11 Logs sem dados sensíveis | PASSA | Sem log de conteúdo de caso nem de nome de funcionário |
-| A12 CI verde no main | PENDENTE | A confirmar no primeiro run após o push inicial (ver §7) |
+| A12 CI verde no main | PASSA | CI + Pages + Scorecard verdes no `main` (commit `dfa02b7`); local: lint + typecheck + 58 testes + build verdes |
 | A13 README + SECURITY.md | PASSA | Ambos na raiz; SECURITY.md com canal de reporte + plano de incidente (A26) |
 | A14 Dependências atualizadas, nada EOL | PASSA | Node 20 / React 19 / Vite 6 / Tailwind 4 — todos suportados |
-| A15 Branch protection no main | PENDENTE | A habilitar via API após o push inicial (ver §7) |
+| A15 Branch protection no main | PASSA | Habilitado via API em 07/12/2026: 4 status checks obrigatórios, `enforce_admins=false`, sem exigir PR |
 | A16 Dependency review em PRs | PASSA | Job `dependency-review` no CI (falha em high) |
 | A17 Actions fixadas por SHA | PASSA | Todas as Actions por SHA completo no `ci.yml`, `pages.yml` e `scorecard.yml` |
 | A18 OSSF Scorecard | PASSA | Workflow `scorecard.yml` (push + semanal) |
@@ -108,7 +108,7 @@ Vetores tentados (todos na suíte, seções "teste adversário"):
 | B1–B29 (back-end/dados) | N/A | Sem back-end, sem login, sem banco remoto, sem pagamento — categoria seção 3 |
 | A7 (headers de servidor) | N/A | GitHub Pages não permite header customizado — compensação: CSP via meta |
 
-\* Itens que dependem de ação no GitHub após o push inicial (A4, A5, A12, A15): a habilitação é feita via API e registrada no §7. Nenhum deles bloqueia o push inicial — o CI é o backstop até lá.
+\* Itens que dependiam de ação no GitHub após o push inicial (A4, A5, A12, A15): habilitados via API em 07/12/2026 e registrados no §7. O CI é o backstop até lá — e já está verde.
 
 ## 6. Exceção registrada — A6 (`http://` nos exemplos)
 
@@ -118,17 +118,18 @@ Vetores tentados (todos na suíte, seções "teste adversário"):
 4. **Gatilho de revisita:** se o jogo passar a buscar algum URL (hoje não busca — só exibe o texto).
 5. **Prazo máximo:** permanente enquanto o desenho for "exibir texto, não buscar URL" — revisitado a cada auditoria mensal.
 
-## 7. Pendências pós-push (a resolver via API, com motivo exato)
+## 7. Pendências pós-push (resolvidas via API em 07/12/2026, com motivo exato)
 
 | # | Ação | Status |
 |---|------|--------|
-| 1 | Habilitar Dependabot alerts + security updates | ⏳ A fazer via `github_security.py` após o push inicial |
-| 2 | Habilitar secret scanning + push protection | ⏳ A fazer via `github_security.py` após o push inicial |
-| 3 | Branch protection no main (só status checks, sem exigir PR) | ⏳ A fazer via API após o push inicial |
-| 4 | Confirmar CI verde no primeiro run (A12) | ⏳ A verificar após o push inicial |
-| 5 | Confirmar 0 alertas de code scanning / Dependabot / secret scanning | ⏳ A verificar após o push inicial |
-| 6 | Habilitar o GitHub Pages (deploy por Actions) | ⏳ A fazer via API após o push inicial |
-| 7 | Verificar o site ao vivo | ⏳ A verificar após o deploy do Pages |
+| 1 | Habilitar Dependabot alerts + security updates | ✅ Feito (07/12/2026): alerts + security updates ativos via `github_security.py` |
+| 2 | Habilitar secret scanning + push protection | ✅ Feito (07/12/2026): ambos `enabled` via `github_security.py` |
+| 3 | Branch protection no main (só status checks, sem exigir PR) | ✅ Feito (07/12/2026): 4 checks obrigatórios (lint+typecheck+testes+build+audit, Gitleaks, Trivy, Semgrep); `enforce_admins=false`; sem revisão de PR |
+| 4 | Confirmar CI verde no primeiro run (A12) | ✅ Feito: CI + Pages + Scorecard verdes no `main` (commit `dfa02b7`) — após corrigir o lockfile (ver §7 #8) |
+| 5 | Confirmar 0 alertas de code scanning / Dependabot / secret scanning | ⚠️ Parcial (07/12/2026): code scanning 0, secret scanning 0. **Dependabot: 3 alertas médios abertos** — glob 11.1.0 (GHSA-c6wh-w8c3-cv3g, via workbox-build, build-time) e minimatch 9.0.9 (GHSA-c859-jr93-m5j4) + 10.2.6 (GHSA-g3hv-75wg-m249) (via @typescript-eslint/typescript-estree e via glob do workbox-build). As versões corrigidas (glob 14.0.6, minimatch 11.0.8) exigem major bump dos upstreams (workbox, typescript-eslint) — forçar via `overrides` quebraria o build/lint; aguardar o upstream (os PRs do Dependabot chegam quando houver versão compatível). Todas são dependências **só de build/lint, nunca embarcadas no PWA**; os padrões de glob/minimatch aqui vêm da configuração do próprio repo, não de entrada de usuário — risco real desprezível. O mesmo trio de alertas existe no projeto irmão checa-golpe, pelo mesmo motivo. Não descartar como "won't fix": manter aberto e acompanhado. |
+| 6 | Habilitar o GitHub Pages (deploy por Actions) | ✅ Feito (07/12/2026): Pages criado via API (`build_type: workflow`); deploy verde em `https://manoelvictord.github.io/phishing-sim/` (HTTP 200 verificado) |
+| 7 | Verificar o site ao vivo | ✅ Feito (07/12/2026): `https://manoelvictord.github.io/phishing-sim/` retorna 200, título correto, asset JS 200; tela inicial fotografada em Chromium headless (radar 2D de fallback visível — sem WebGL no headless — e o jogo renderiza; o fluxo completo de partida é coberto pelo teste `GameScreen.test.tsx`) |
+| 8 | Corrigir o lockfile (CI vermelho no 1º push) | ✅ Feito (07/12/2026): o 1º CI falhou em "Instalar dependências" (`npm ci`): o lockfile gerado com `--legacy-peer-deps` estava fora de sincronia com o `package.json` (ajv 6.15.0 vs 8.20.0). Causa raiz: o `npm install` inicial falhou com o bug do arborist (`edgesOut`, npm 10.9.4) e o workaround `--legacy-peer-deps` gerou um lockfile inconsistente. Correção: `npm install` limpo (sem flags) regenerou o lockfile — `npm ci` passou localmente e o CI ficou verde no commit `dfa02b7`. Lição registrada: nunca gerar lockfile com `--legacy-peer-deps` quando o `npm ci` do CI precisa dele — o flag mascara o problema e quebra o `npm ci`. |
 
 ## 8. Decisões de arquitetura (resumo — detalhe em `docs/architecture.md`)
 
