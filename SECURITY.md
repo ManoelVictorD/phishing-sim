@@ -49,7 +49,9 @@ dos números citados (GASA 2026) estão no README.
 
 ## Plano de resposta a incidente (A26)
 
-Se uma vulnerabilidade ou incidente for encontrado:
+O plano completo está em [`INCIDENT-RESPONSE.md`](INCIDENT-RESPONSE.md)
+(papéis, severidades e prazos, contenção, comunicação, post-mortem e
+cenários prontos). Resumo operacional:
 
 1. **Quem age:** o mantenedor (Manoel Victor Duarte).
 2. **Conter:** remover o conteúdo afetado ou desativar o recurso (o jogo é

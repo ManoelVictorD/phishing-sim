@@ -76,7 +76,7 @@ Nenhum caso ensina a APLICAR golpe — todos ensinam a RECONHECER. Os links apar
 
 | Camada | Tecnologia |
 |---|---|
-| App | React 19 + Vite 6 + TypeScript 5.9 + Tailwind CSS 4 |
+| App | React 19 + Vite 8 + TypeScript 5.9 + Tailwind CSS 4 |
 | 3D | three.js 0.180 — radar da tela inicial (three puro, sem react-three-fiber: um objeto só não justifica o peso) |
 | PWA | vite-plugin-pwa (instalável, offline) |
 | Dados locais | localStorage validado com Zod (recordes e modo empresa) |

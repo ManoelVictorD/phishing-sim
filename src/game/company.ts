@@ -161,7 +161,13 @@ export function buildReport(data: CompanyData): EmployeeReport[] {
 
 function csvCell(value: string | number | null): string {
   if (value === null) return '';
-  const text = String(value);
+  let text = String(value);
+  // Injeção de fórmula em CSV (OWASP — CSV Injection): uma célula que começa
+  // com `=`, `+`, `-`, `@`, tab ou carriage return vira fórmula quando o CSV
+  // é aberto no Excel/LibreOffice — e o nome do funcionário é entrada do
+  // usuário. Neutralizar com apóstrofo inicial (o Excel exibe o texto
+  // literal e não executa a fórmula). Aplicar ANTES de citar com aspas.
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
   return /[;"\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
