@@ -10,7 +10,7 @@
   "description": "Phishing Sim — jogo de treino anti-golpe em pt-BR: receba mensagens de WhatsApp, SMS e e-mail e aprenda a reconhecer fraudes jogando. 100% local, offline, sem conta.",
   "devDependencies": {
     "@eslint/js": "9.39.2",
-    "@rolldown/plugin-babel": "^0.1.7",
+    "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "6.9.1",
