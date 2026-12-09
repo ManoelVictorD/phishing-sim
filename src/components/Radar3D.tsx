@@ -55,6 +55,19 @@ export function Radar3D({ size = 320 }: { size?: number }) {
     if (!host) return;
     const reduced = prefersReducedMotion();
 
+    // Sonda o WebGL ANTES de construir o renderer: o three.js registra
+    // erros no console quando a criação do contexto falha (3 mensagens no
+    // A39 em 09/12/2026 — ambiente sem GPU), mesmo com o try/catch abaixo,
+    // que só evita o crash. A sonda com canvas temporário retorna null sem
+    // logar nada; sem WebGL, cai direto no radar 2D (SVG), sem ruído.
+    const probe = document.createElement('canvas');
+    const probeCtx = probe.getContext('webgl2') ?? probe.getContext('webgl');
+    if (!probeCtx) {
+      queueMicrotask(() => setWebglOk(false));
+      return;
+    }
+    probeCtx.getExtension('WEBGL_lose_context')?.loseContext();
+
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
