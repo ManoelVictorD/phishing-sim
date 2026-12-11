@@ -103,7 +103,7 @@ npm run build      # build de produção + PWA (gera dist/)
 ## Segurança
 
 O jogo roda inteiro no navegador: nenhum dado sai do aparelho, não há conta, servidor ou analytics. Os recordes e o relatório da empresa ficam no `localStorage` e podem ser apagados a qualquer momento. Veja `SECURITY.md` (como reportar vulnerabilidade) e `THREAT-MODEL.md` (modelo de ameaça, mapa OWASP Top 10:2025 e checklist da baseline v2.2).
-
+- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/about/terms/articles/ql22f1czht47zt64u9zj8xl53/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 ## Próximos passos / Roadmap
 
 - [ ] Mais casos (meta: 60), incluindo golpes de ligação e de anúncio falso.
