@@ -10,19 +10,21 @@ import type { Channel } from './types';
 
 export const RECORDS_KEY = 'phishing-sim:records:v1';
 
-const channelStatsSchema = z.object({
-  correct: z.number().int().min(0),
-  total: z.number().int().min(0),
-});
+const channelStatsSchema = z
+  .object({
+    correct: z.number().int().min(0).max(10_000_000),
+    total: z.number().int().min(0).max(10_000_000),
+  })
+  .refine((s) => s.correct <= s.total);
 
 export const recordsSchema = z.object({
   version: z.literal(1),
-  bestScore: z.number().int().min(0),
-  bestCombo: z.number().int().min(0),
-  gamesPlayed: z.number().int().min(0),
-  totalCorrect: z.number().int().min(0),
-  totalAnswered: z.number().int().min(0),
-  totalXp: z.number().int().min(0),
+  bestScore: z.number().int().min(0).max(10_000_000),
+  bestCombo: z.number().int().min(0).max(10_000_000),
+  gamesPlayed: z.number().int().min(0).max(10_000_000),
+  totalCorrect: z.number().int().min(0).max(10_000_000),
+  totalAnswered: z.number().int().min(0).max(10_000_000),
+  totalXp: z.number().int().min(0).max(10_000_000),
   /** Últimas 10 partidas: precisão por partida (0–1), para o gráfico. */
   recentAccuracy: z.array(z.number().min(0).max(1)).max(10),
   byChannel: z.object({
@@ -30,7 +32,7 @@ export const recordsSchema = z.object({
     sms: channelStatsSchema,
     email: channelStatsSchema,
   }),
-});
+}).refine((r) => r.totalCorrect <= r.totalAnswered);
 
 export type Records = z.infer<typeof recordsSchema>;
 

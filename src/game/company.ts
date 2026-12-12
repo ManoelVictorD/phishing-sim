@@ -22,20 +22,33 @@ export const employeeSchema = z.object({
   name: z.string().min(1).max(40),
 });
 
+const statsSchema = z
+  .object({
+    correct: z.number().int().min(0).max(10_000_000),
+    total: z.number().int().min(0).max(10_000_000),
+  })
+  .refine((s) => s.correct <= s.total);
+
 export const employeeResultSchema = z.object({
   employeeId: z.string().min(1).max(40),
-  score: z.number().int().min(0),
-  correct: z.number().int().min(0),
-  answered: z.number().int().min(0),
-  bestCombo: z.number().int().min(0),
+  score: z.number().int().min(0).max(10_000_000),
+  correct: z.number().int().min(0).max(10_000_000),
+  answered: z.number().int().min(0).max(10_000_000),
+  bestCombo: z.number().int().min(0).max(10_000_000),
   byChannel: z.object({
-    whatsapp: z.object({ correct: z.number().int().min(0), total: z.number().int().min(0) }),
-    sms: z.object({ correct: z.number().int().min(0), total: z.number().int().min(0) }),
-    email: z.object({ correct: z.number().int().min(0), total: z.number().int().min(0) }),
+    whatsapp: statsSchema,
+    sms: statsSchema,
+    email: statsSchema,
   }),
-  byCategory: z.record(z.string(), z.object({ correct: z.number().int().min(0), total: z.number().int().min(0) })),
-  playedAt: z.string().min(1),
-});
+  byCategory: z.partialRecord(
+    z.enum([
+      'urgencia', 'premio', 'entrega', 'banco', 'boleto', 'suporte',
+      'emprego', 'beneficio', 'familiar', 'servico', 'legitimo',
+    ]),
+    statsSchema,
+  ),
+  playedAt: z.string().min(1).max(40),
+}).refine((r) => r.correct <= r.answered);
 
 export const companyDataSchema = z.object({
   version: z.literal(1),
@@ -167,7 +180,7 @@ function csvCell(value: string | number | null): string {
   // é aberto no Excel/LibreOffice — e o nome do funcionário é entrada do
   // usuário. Neutralizar com apóstrofo inicial (o Excel exibe o texto
   // literal e não executa a fórmula). Aplicar ANTES de citar com aspas.
-  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  if (/^[=+\-@|\t\r]/.test(text.trimStart())) text = `'${text}`;
   return /[;"\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 

@@ -209,7 +209,7 @@ export function answerRound(
     correct,
     confidence,
     points: scoreRound(gameCase.difficulty, confidence, comboBefore, timeMs, correct),
-    timeMs: Math.max(0, timeMs),
+    timeMs: Number.isFinite(timeMs) ? Math.max(0, timeMs) : 0,
     channel: gameCase.channel,
     category: gameCase.category,
     difficulty: gameCase.difficulty,
