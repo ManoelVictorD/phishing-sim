@@ -24,17 +24,17 @@ export const employeeSchema = z.object({
 
 const statsSchema = z
   .object({
-    correct: z.number().int().min(0).max(10_000_000),
-    total: z.number().int().min(0).max(10_000_000),
+    correct: z.number().int().min(0).max(1_000_000_000),
+    total: z.number().int().min(0).max(1_000_000_000),
   })
   .refine((s) => s.correct <= s.total);
 
 export const employeeResultSchema = z.object({
   employeeId: z.string().min(1).max(40),
-  score: z.number().int().min(0).max(10_000_000),
-  correct: z.number().int().min(0).max(10_000_000),
-  answered: z.number().int().min(0).max(10_000_000),
-  bestCombo: z.number().int().min(0).max(10_000_000),
+  score: z.number().int().min(0).max(1_000_000_000),
+  correct: z.number().int().min(0).max(1_000_000_000),
+  answered: z.number().int().min(0).max(1_000_000_000),
+  bestCombo: z.number().int().min(0).max(1_000_000_000),
   byChannel: z.object({
     whatsapp: statsSchema,
     sms: statsSchema,
