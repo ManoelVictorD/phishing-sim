@@ -162,3 +162,5 @@ Vetores tentados (resumo — o detalhe está em `docs/adversarial-test.md`):
 - **Como foi plantada:** token do tipo URL gerado em canarytokens.org em 11/12/2026, com o memo `phishing-sim-readme`; URL colada no README (seção Segurança) e registrada aqui.
 - **Gatilho de revisita:** se o alerta não chegar num teste de disparo, revisar o token no canarytokens.org.
 - **NUNCA plantar canary do tipo credencial** (chave falsa): ela tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.
+
+- **A46 (fuzzing):** N/A registrado na auditoria integral de 13/12/2026 — jogo local; entrada é interação do jogador validada no estado do jogo, sem parser de arquivo nem API externa. Se entrar parser de arquivo, descompactação ou API com dado externo, o fuzzing em CI vira obrigatório na mesma passada.
