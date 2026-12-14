@@ -62,9 +62,13 @@ export function scoreRound(
   correct: boolean,
 ): number {
   if (!correct) return 0;
-  const base = BASE_POINTS[difficulty];
-  const mult = CONFIDENCE_MULTIPLIER[confidence];
-  if (base === undefined || mult === undefined) return 0;
+  // hasOwn: '__proto__'/'constructor' herdados do Object.prototype não
+  // são dificuldade/confiança válidas (fuzz A46 14/12/2026: devolvia NaN).
+  const base = Object.hasOwn(BASE_POINTS, difficulty) ? BASE_POINTS[difficulty] : undefined;
+  const mult = Object.hasOwn(CONFIDENCE_MULTIPLIER, confidence)
+    ? CONFIDENCE_MULTIPLIER[confidence]
+    : undefined;
+  if (typeof base !== 'number' || typeof mult !== 'number') return 0;
   return Math.round(base * mult * comboMultiplier(comboBefore)) + timeBonus(timeMs);
 }
 

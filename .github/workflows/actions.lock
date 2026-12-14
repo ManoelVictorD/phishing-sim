@@ -13,6 +13,9 @@ workflows:
         - 'aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25'
         - 'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934'
         - 'zizmorcore/zizmor-action@bd12b495c90993a4301c73398142281a61499af3'
+    '.github/workflows/fuzz.yml':
+        - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+        - 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020'
     '.github/workflows/pages.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d'

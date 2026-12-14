@@ -115,3 +115,6 @@ O jogo roda inteiro no navegador: nenhum dado sai do aparelho, não há conta, s
 ## Licença
 
 MIT — veja `LICENSE`.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
