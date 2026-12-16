@@ -65,3 +65,9 @@ GAPs abertos nesta data (dono Pôti, prazo 2026-12-21): Acessibilidade, Visual/r
   HEAD conferido contra o remoto após o push.
 - Restante honesto: GAPs anteriores fora do piso (ex.: property-based,
   pentest, dispositivo) seguem nomeados com dono/prazo nas linhas acima.
+- Correção CI 16/12, HEAD de design 68d7bba (não-visual):
+  visual-regression diff 17,175% (UI nova × baseline da elevação).
+  Script endurecido (hide-scrollbars, font-render-hinting=none,
+  disable-lcd-text, escala 1, colorScheme light, document.fonts.ready),
+  baseline regenerada sobre a UI atual com revisão visual registrada,
+  sem tocar interface; diff local 0,000%, axe 0.
