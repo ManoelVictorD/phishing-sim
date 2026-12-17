@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { ALL_CASES } from "../src/game/cases";
 import { buildDeck } from "../src/game/engine";
+import { emptyRecords, loadRecords, recordsCorrompidos, saveRecords, RECORDS_KEY } from "../src/game/records";
 
 describe("antecipatórios phishing", () => {
   it("golden: 36 casos, 24 golpes e 12 legítimas", () => {
@@ -22,5 +23,20 @@ describe("antecipatórios phishing", () => {
         expect(caso.signals.length).toBeGreaterThan(0);
       }
     }
+  });
+  it("rollback/recuperação: recorde corrompido é detectado e o válido não", () => {
+    const memoria = new Map<string, string>();
+    const storage = {
+      getItem: (k: string) => memoria.get(k) ?? null,
+      setItem: (k: string, v: string) => { memoria.set(k, v); },
+      removeItem: (k: string) => { memoria.delete(k); },
+    };
+    expect(recordsCorrompidos(storage)).toBe(false);
+    saveRecords(storage, emptyRecords());
+    expect(recordsCorrompidos(storage)).toBe(false);
+    expect(loadRecords(storage).gamesPlayed).toBe(0);
+    memoria.set(RECORDS_KEY, "{corrompido");
+    expect(recordsCorrompidos(storage)).toBe(true);
+    expect(loadRecords(storage).gamesPlayed).toBe(0);
   });
 });
