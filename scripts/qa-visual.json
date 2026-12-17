@@ -1,0 +1,42 @@
+{
+  "dir": "dist",
+  "base": "/phishing-sim/",
+  "toolsDir": ".",
+  "entry": "index.html",
+  "keyText": "Phishing",
+  "estados": {
+    "carregando": {
+      "delay": "**/assets/*.js"
+    },
+    "vazio": {
+      "steps": [
+        {
+          "clickText": "Recordes"
+        }
+      ],
+      "assertText": "Nenhuma partida ainda"
+    },
+    "erro": {
+      "steps": [
+        {
+          "evaluate": "() => { localStorage.setItem('phishing-sim:records:v1', '{corrompido'); location.reload(); }"
+        },
+        {
+          "waitMs": 900
+        }
+      ],
+      "assertText": "Os recordes salvos estavam corrompidos",
+      "recoverySteps": [
+        {
+          "clickText": "Apagar recordes corrompidos"
+        }
+      ],
+      "assertAfterText": "Recordes"
+    }
+  },
+  "baseline": "tests/visual/baseline-1440.png",
+  "maxDiffRatio": 0.045,
+  "axeMaxGraves": 0,
+  "overflowMaxPx": 1,
+  "settleMs": 700
+}

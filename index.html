@@ -25,9 +25,17 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <title>Phishing Sim — treine o olho contra golpes</title>
+      <link rel="stylesheet" href="/carregando.css" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="estado-carregando" data-estado="carregando" role="status" aria-busy="true" aria-label="Carregando Phishing Sim">
+        <p class="status">Carregando o treino — separando golpe de mensagem legítima…</p>
+        <div class="linha" aria-hidden="true"></div>
+        <div class="linha media" aria-hidden="true"></div>
+        <div class="linha curta" aria-hidden="true"></div>
+      </div>
+    </div>
     <noscript>
       <p style="font-family: sans-serif; padding: 2rem; text-align: center">
         O Phishing Sim precisa de JavaScript para funcionar — todos os seus dados ficam no seu

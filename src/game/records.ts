@@ -72,6 +72,18 @@ export function loadRecords(storage: StorageLike): Records {
   }
 }
 
+/** Há recorde gravado mas inválido? A UI mostra erro com recuperação
+ * em vez de fingir que nunca houve partida (A95). */
+export function recordsCorrompidos(storage: StorageLike): boolean {
+  try {
+    const raw = storage.getItem(RECORDS_KEY);
+    if (!raw) return false;
+    return !recordsSchema.safeParse(JSON.parse(raw)).success;
+  } catch {
+    return true;
+  }
+}
+
 export function saveRecords(storage: StorageLike, records: Records): void {
   try {
     storage.setItem(RECORDS_KEY, JSON.stringify(records));

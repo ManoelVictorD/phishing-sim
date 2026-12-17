@@ -20,7 +20,7 @@ import {
 import type { CompanyData, Employee, EmployeeResult } from './game/company';
 import { buildDeck } from './game/engine';
 import { levelForXp, xpToNextLevel } from './game/engine';
-import { applyGameResult, emptyRecords, loadRecords, saveRecords } from './game/records';
+import { applyGameResult, emptyRecords, loadRecords, recordsCorrompidos, saveRecords } from './game/records';
 import type { GameSummary, Records } from './game/records';
 import { ALL_CASES } from './game/cases';
 import type { Channel, GameCase, GameResult } from './game/types';
@@ -86,6 +86,7 @@ export default function App() {
   const [company, setCompany] = useState<CompanyData>(() => loadCompanyData(localStorage));
   const [session, setSession] = useState<Session | null>(null);
   const [lastResult, setLastResult] = useState<GameResult | null>(null);
+  const [corrompido, setCorrompido] = useState<boolean>(() => recordsCorrompidos(localStorage));
 
   // O localStorage pode mudar em outra aba — recarregar ao voltar ao foco.
   useEffect(() => {
@@ -172,6 +173,22 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
+      {corrompido && (
+        <div data-estado="erro" role="alert" className="mx-auto mt-4 max-w-3xl rounded-2xl border border-red-300 bg-red-50 p-5">
+          <h2 className="font-display text-xl font-black text-red-900">Os recordes salvos estavam corrompidos</h2>
+          <p className="mt-1 text-sm text-red-900">
+            Não foi possível recuperar os recordes deste aparelho — eles não passaram na validação.
+            Apague os dados corrompidos e comece um recorde novo.
+          </p>
+          <button
+            type="button"
+            className="mt-3 rounded-xl bg-red-800 px-4 py-2 text-sm font-bold text-white"
+            onClick={() => { localStorage.removeItem('phishing-sim:records:v1'); setRecords(emptyRecords()); setCorrompido(false); }}
+          >
+            Apagar recordes corrompidos
+          </button>
+        </div>
+      )}
       {screen === 'home' && (
         <HomeScreen
           records={records}
