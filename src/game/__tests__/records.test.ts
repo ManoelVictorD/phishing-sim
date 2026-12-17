@@ -142,3 +142,35 @@ describe('records — agregação', () => {
     expect(channelAccuracy(r1, 'sms')).toBeNull();
   });
 });
+
+describe('recordes — ramos de falha e borda', () => {
+  const quebrado: StorageLike = {
+    getItem: () => { throw new Error('indisponível'); },
+    setItem: () => { throw new Error('cheio'); },
+    removeItem: () => undefined,
+  };
+  it('storage que lança na leitura devolve recorde zerado, sem quebrar', () => {
+    expect(loadRecords(quebrado)).toEqual(emptyRecords());
+  });
+  it('storage que lança na escrita não quebra o jogo', () => {
+    expect(() => saveRecords(quebrado, emptyRecords())).not.toThrow();
+  });
+  it('partida sem respostas: precisão 0 e canal sem dados é null', () => {
+    const r = applyGameResult(emptyRecords(), {
+      score: 0, bestCombo: 0, correct: 0, answered: 0,
+      byChannel: { whatsapp: { correct: 0, total: 0 }, sms: { correct: 0, total: 0 }, email: { correct: 0, total: 0 } },
+    });
+    expect(r.recentAccuracy).toEqual([0]);
+    expect(overallAccuracy(r)).toBe(0);
+    expect(channelAccuracy(r, 'sms')).toBeNull();
+  });
+  it('precisão geral e por canal com dados', () => {
+    const r = applyGameResult(emptyRecords(), {
+      score: 100, bestCombo: 3, correct: 3, answered: 4,
+      byChannel: { whatsapp: { correct: 2, total: 2 }, sms: { correct: 1, total: 2 }, email: { correct: 0, total: 0 } },
+    });
+    expect(overallAccuracy(r)).toBe(0.75);
+    expect(channelAccuracy(r, 'whatsapp')).toBe(1);
+    expect(channelAccuracy(r, 'email')).toBeNull();
+  });
+});
