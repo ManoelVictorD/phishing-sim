@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,7 +26,19 @@
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <title>Phishing Sim — treine o olho contra golpes</title>
       <link rel="stylesheet" href="/carregando.css" />
-  </head>
+  <style data-elevacao-a11y>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+:root{color-scheme:light dark}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:title" content="Phishing Sim 🎯">
+<meta property="og:description" content="Phishing Sim — jogo de treino anti-golpe em pt-BR: receba mensagens de WhatsApp, SMS e e-mail e aprenda a reconhecer fraudes jogando. 100% local, offline, sem conta.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+</head>
   <body>
     <div id="root">
       <div class="estado-carregando" data-estado="carregando" role="status" aria-busy="true" aria-label="Carregando Phishing Sim">

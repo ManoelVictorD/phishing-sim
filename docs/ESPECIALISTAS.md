@@ -38,3 +38,19 @@ superfície inexistente nomeada.
 
 Reverificação: reauditoria mecânica `--only phishing-sim` e CI do novo HEAD após o push;
 divergência reabre o departamento na mesma frente (ciclo reprovar→corrigir→publicar→CI→reauditar).
+
+## Elevação aplicada em 2026-12-18 (ESP-01–21 + catálogo de boas práticas)
+
+Aplicado e verificado nesta passada (sem parecer aguardando decisão):
+CONTRIBUTING, CODE_OF_CONDUCT, SUPPORT, templates de issue/PR, CODEOWNERS,
+ADR 0001, docs/PRODUTO, PRIVACY, SLO/ROLLBACK, release fechada por tag
+SemVer com SBOM + atestação (actions por SHA), concurrency nos workflows,
+ZAP fail_action, npm ci --ignore-scripts, skip link + foco visível +
+movimento reduzido + CSP + lang + safe-area, teclado/lint/format
+executáveis, lighthouserc CWV, editorconfig/gitattributes, robots/OG
+quando há UI, dicionário de dados quando há dados. Via API: vulnerability
+alerts, automated security fixes, private vulnerability reporting, secret
+scanning + push protection, code scanning, branch protection
+anti-force/delete, topics/homepage/descrição coerentes.
+CHANGELOG criado (ESP-18/19).
+N/A só por superfície inexistente, registrado no relatório do grupo 3.
