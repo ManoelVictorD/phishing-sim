@@ -61,6 +61,7 @@ describe("regressao race de sistema de arquivos (CodeQL 19/12/2026)", () => {
     expect(script).not.toMatch(/\bstatSync\b/);
     expect(script).toContain("O_NOFOLLOW");
     expect(script).toContain("readFileSync(fd)");
-    expect(script).toContain("dir + sep");
+    expect(script).toContain("baseDir + sep");
+    expect(script).toContain("resolve(alvo)");
   });
 });
