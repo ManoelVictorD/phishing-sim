@@ -15,7 +15,7 @@ import { execSync } from "node:child_process";
 import { createServer } from "node:http";
 import { closeSync, constants, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, extname, join, normalize, sep } from "node:path";
+import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
@@ -38,8 +38,12 @@ if (!url) {
   // descritor com O_NOFOLLOW, confere o tipo pelo descritor e le dele.
   // Nada de existsSync/consulta de metadados por caminho seguido de leitura por caminho.
   const lerArquivo = (alvo) => {
-    const resolvido = normalize(alvo);
-    if (resolvido !== dir && !resolvido.startsWith(dir + sep)) return null;
+    // Sem path-injection (CodeQL js/path-injection #9, onda H3 19/12/2026):
+    // caminho resolvido (resolve normaliza "..") e conferido dentro da
+    // base permitida antes de qualquer abertura; fora da base, null.
+    const baseDir = resolve(dir);
+    const resolvido = resolve(alvo);
+    if (!resolvido.startsWith(baseDir + sep)) return null;
     let fd;
     try {
       fd = openSync(resolvido, constants.O_RDONLY | constants.O_NOFOLLOW);

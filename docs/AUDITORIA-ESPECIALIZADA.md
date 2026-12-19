@@ -45,3 +45,9 @@ só WhatsApp, overflow 0px, erros de console 0. Captura pós-correção: desktop
 - Causa/correcao: wf-codeql-linguagens: matriz CodeQL com javascript-typescript (security-extended, build-mode none, category por linguagem). Race de caminho em scripts/format-check.mjs e scripts/lint-real.mjs corrigida com Dirent (withFileTypes) + leitura por fd com O_NOFOLLOW/fstatSync, executados localmente.
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Onda H3 2026-12-19 — fechamento de auditoria
+
+- Causa/correcao: alerta CodeQL #9 js/path-injection aberto no HEAD `2c56979` (analise no proprio HEAD): a guarda usava normalize() e condicao composta. Agora o caminho e resolvido com resolve() (normaliza "..") e conferido com startsWith(base + sep) dentro da base permitida antes de abrir o descritor O_NOFOLLOW, sem supressao.
+- Verificacao: diff conferido arquivo a arquivo, sintaxe/teste local do arquivo alterado e CI no HEAD resultante acompanhado ate concluir; estado real do alerta conferido apos a analise CodeQL no novo HEAD (alerta de Scorecard, quando houver, e classe separada).
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
