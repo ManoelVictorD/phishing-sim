@@ -172,7 +172,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen">
+    <main id="conteudo" tabIndex={-1} className="min-h-screen">
       {corrompido && (
         <div data-estado="erro" role="alert" className="mx-auto mt-4 max-w-3xl rounded-2xl border border-red-300 bg-red-50 p-5">
           <h2 className="font-display text-xl font-black text-red-900">Os recordes salvos estavam corrompidos</h2>
@@ -232,6 +232,6 @@ export default function App() {
           onBack={() => setScreen('home')}
         />
       )}
-    </div>
+    </main>
   );
 }
