@@ -54,3 +54,13 @@ describe("elevação onda 7", () => {
     }
   });
 });
+
+describe("regressao race de sistema de arquivos (CodeQL 19/12/2026)", () => {
+  it("elevacao-ui le pelo descritor com O_NOFOLLOW, sem stat por caminho", () => {
+    const script = readFileSync(join(RAIZ, "scripts/elevacao-ui.mjs"), "utf8");
+    expect(script).not.toMatch(/\bstatSync\b/);
+    expect(script).toContain("O_NOFOLLOW");
+    expect(script).toContain("readFileSync(fd)");
+    expect(script).toContain("dir + sep");
+  });
+});

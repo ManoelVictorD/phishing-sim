@@ -13,9 +13,9 @@
 // régua só sobe com revisão registrada — ratchet A81).
 import { execSync } from "node:child_process";
 import { createServer } from "node:http";
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { closeSync, constants, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, extname, join, normalize } from "node:path";
+import { dirname, extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
@@ -34,7 +34,24 @@ let url = opt("--url", null);
 if (!url) {
   const dir = join(raiz, opt("--dir", cfg.dir || "dist"));
   const entry = cfg.entry || "index.html";
-  if (!existsSync(join(dir, entry))) {
+  // Leitura sem race (CodeQL js/file-system-race, 19/12/2026): abre o
+  // descritor com O_NOFOLLOW, confere o tipo pelo descritor e le dele.
+  // Nada de existsSync/consulta de metadados por caminho seguido de leitura por caminho.
+  const lerArquivo = (alvo) => {
+    const resolvido = normalize(alvo);
+    if (resolvido !== dir && !resolvido.startsWith(dir + sep)) return null;
+    let fd;
+    try {
+      fd = openSync(resolvido, constants.O_RDONLY | constants.O_NOFOLLOW);
+      if (!fstatSync(fd).isFile()) return null;
+      return readFileSync(fd);
+    } catch {
+      return null;
+    } finally {
+      if (fd !== undefined) closeSync(fd);
+    }
+  };
+  if (lerArquivo(join(dir, entry)) === null) {
     console.error(`ERRO: ${dir}/${entry} não existe (rode o build antes).`);
     process.exit(2);
   }
@@ -44,14 +61,17 @@ if (!url) {
     if (base !== "/" && caminho.startsWith(base)) caminho = "/" + caminho.slice(base.length);
     if (caminho === "/") caminho = "/" + entry;
     const arquivo = normalize(join(dir, caminho));
-    if (!arquivo.startsWith(dir) || !existsSync(arquivo) || !statSync(arquivo).isFile()) {
+    const conteudo = lerArquivo(arquivo);
+    if (conteudo === null) {
       if (extname(caminho) && extname(caminho) !== ".html") { res.writeHead(404); res.end(); return; }
+      const entrada = lerArquivo(join(dir, entry));
+      if (entrada === null) { res.writeHead(404); res.end(); return; }
       res.writeHead(200, { "content-type": "text/html" });
-      res.end(readFileSync(join(dir, entry)));
+      res.end(entrada);
       return;
     }
     res.writeHead(200, { "content-type": tipos[extname(arquivo)] ?? "application/octet-stream" });
-    res.end(readFileSync(arquivo));
+    res.end(conteudo);
   });
   await new Promise((r) => servidor.listen(0, "127.0.0.1", r));
   url = `http://127.0.0.1:${servidor.address().port}${base}`;
