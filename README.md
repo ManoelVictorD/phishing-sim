@@ -11,6 +11,10 @@
 
 ---
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baseline-1440.png)
+
 ## A dor
 
 O leigo recebe **201 tentativas de golpe por ano** e só **42% das pessoas confiam que reconhecem uma fraude** (GASA 2026). Não existe treino prático e divertido para isso em pt-BR — só palestra chata de segurança. O resultado: cada golpe evitado é, em média, **R$ 1.287 que não se perde** (GASA 2026).
