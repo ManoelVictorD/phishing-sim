@@ -12,7 +12,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Integração | evidência | testes de integração/fluxo na suíte do CI |
 | Contrato/API | evidência | schema/validação de entrada testados na suíte |
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
-| E2E/UI | evidência | navegador real no CI apenas para console silencioso (A39); jornada de jogo automatizada: GAP nomeado — dono Pôti, prazo 2026-12-21 |
+| E2E/UI | evidência | navegador real no CI para console silencioso (A39) e jornada de jogo automatizada no App inteiro em src/components/__tests__/JornadaE2E.test.tsx (2026-12-23): tela inicial, 10 rodadas respondidas, explicação, resultado e recorde salvo no aparelho, mais abertura com recorde corrompido sem quebrar |
 | Acessibilidade | evidência | axe-core 4.14.1 via scripts/elevacao-ui.mjs no CI (job elevacao), teto ratchet 0 violação(ões) critical/serious (zero) |
 | Visual/regressão | evidência | visual-regression desktop 1280x800 contra baseline versionada tests/visual-regression/baseline.png (scripts/elevacao-ui.mjs, diff máx 2%, animações desligadas, canvas mascarado) + snapshot estrutural na suíte; atualização de baseline só com revisão visual registrada |
 | Performance | evidência | performance budget em scripts/elevacao-ui.json: 1192000 bytes / 30000ms (medido 953168 bytes na elevação + margem), estouro reprova o CI (job elevacao) |
@@ -47,7 +47,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-21; ver seção abaixo).
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-21; a contradição da linha E2E/UI foi fechada em 2026-12-23 pela jornada automatizada no App inteiro).
 
 ## Elevação onda 7 — 16/12/2026 (piso v2.28 A81–A90, regras 46–48, F61–F71)
 

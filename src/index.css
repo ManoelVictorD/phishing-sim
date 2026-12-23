@@ -104,3 +104,29 @@ section,article,.card,.cartao{border-radius:12px}
 button,.botao{border-radius:12px}
 header{border-bottom:4px solid #9d174d}
 table{display:block;max-width:100%;overflow-x:auto}
+
+/* Cores forcadas (ESP-16, 2026-12-23): estado, veredito e foco nao
+   dependem so da paleta propria; entram cores do sistema, borda,
+   padrao de linha e peso de fonte nos seletores reais da interface. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type='checkbox'], input[type='radio'], input[type='range'] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  .card, .cartao { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  [data-estado='erro'] { border: 2px solid Highlight; font-weight: bold; }
+  .anim-shake { border: 2px dashed CanvasText; }
+  .botao { border: 1px solid CanvasText; }
+  button[aria-pressed='true'] { background: Highlight; color: HighlightText; border: 2px solid Highlight; font-weight: bold; }
+  .bubble-tail { background: Canvas; border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
