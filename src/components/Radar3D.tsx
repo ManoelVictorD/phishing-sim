@@ -14,6 +14,13 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { prefersReducedMotion } from '../lib/motion';
+import {
+  MonitorQualidadeAdaptativa,
+  classificaGpuTier,
+  perfilQualidadeAdaptativa,
+  pixelRatioDoTier,
+  sondaSinaisGpu,
+} from '../lib/gpu-quality';
 
 const TERRA_DARK = 0x431407;
 const AMBER = 0xfbbf24;
@@ -48,29 +55,21 @@ function sweepWedge(): THREE.Mesh {
 
 export function Radar3D({ size = 320 }: { size?: number }) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [webglOk, setWebglOk] = useState(true);
+  // Tier de GPU medido (A169): sem WebGL o tier manda para o radar 2D.
+  const [tierInicial] = useState(() => classificaGpuTier(sondaSinaisGpu()));
+  const [webglOk, setWebglOk] = useState(tierInicial !== 'sem-webgl');
 
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
     const reduced = prefersReducedMotion();
 
-    // Sonda o WebGL ANTES de construir o renderer: o three.js registra
-    // erros no console quando a criação do contexto falha (3 mensagens no
-    // A39 em 09/12/2026 — ambiente sem GPU), mesmo com o try/catch abaixo,
-    // que só evita o crash. A sonda com canvas temporário retorna null sem
-    // logar nada; sem WebGL, cai direto no radar 2D (SVG), sem ruído.
-    const probe = document.createElement('canvas');
-    const probeCtx = probe.getContext('webgl2') ?? probe.getContext('webgl');
-    if (!probeCtx) {
-      queueMicrotask(() => setWebglOk(false));
-      return;
-    }
-    probeCtx.getExtension('WEBGL_lose_context')?.loseContext();
+    if (!webglOk) return;
+    const perfil = perfilQualidadeAdaptativa(tierInicial);
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({ antialias: perfil.antialias, alpha: true });
     } catch {
       // Sem WebGL: o pai mostra o radar 2D. O setState é adiado para fora
       // do corpo do efeito (a regra react-hooks/set-state-in-effect proíbe
@@ -78,7 +77,10 @@ export function Radar3D({ size = 320 }: { size?: number }) {
       queueMicrotask(() => setWebglOk(false));
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(pixelRatioDoTier(perfil, window.devicePixelRatio));
+    renderer.shadowMap.enabled = perfil.sombras;
+    const aoPerderContexto = () => setWebglOk(false);
+    renderer.domElement.addEventListener('webglcontextlost', aoPerderContexto);
     renderer.setSize(size, size);
     renderer.setClearColor(0x000000, 0);
     host.appendChild(renderer.domElement);
@@ -90,7 +92,7 @@ export function Radar3D({ size = 320 }: { size?: number }) {
 
     // Disco do radar (base terracota) + anéis concêntricos.
     const disc = new THREE.Mesh(
-      new THREE.CircleGeometry(2.75, 64),
+      new THREE.CircleGeometry(2.75, perfil.segmentos + 16),
       new THREE.MeshStandardMaterial({ color: TERRA_DARK, roughness: 0.9, metalness: 0.05 }),
     );
     scene.add(disc);
@@ -124,7 +126,7 @@ export function Radar3D({ size = 320 }: { size?: number }) {
     ];
     const blips = blipPositions.map(([x, y]) => {
       const blip = new THREE.Mesh(
-        new THREE.SphereGeometry(0.09, 16, 16),
+        new THREE.SphereGeometry(0.09, Math.max(8, perfil.segmentos / 2), Math.max(8, perfil.segmentos / 2)),
         new THREE.MeshBasicMaterial({ color: AMBER }),
       );
       blip.position.set(x, y, 0.05);
@@ -152,9 +154,18 @@ export function Radar3D({ size = 320 }: { size?: number }) {
     if (!reduced) host.addEventListener('pointermove', onPointer);
 
     const start = performance.now();
+    // Benchmark de frame time (A169): ajusta pixelRatio e sombra.
+    const monitor = new MonitorQualidadeAdaptativa(tierInicial, (tier) => {
+      const novoPerfil = perfilQualidadeAdaptativa(tier);
+      renderer.setPixelRatio(pixelRatioDoTier(novoPerfil, window.devicePixelRatio));
+      renderer.shadowMap.enabled = novoPerfil.sombras;
+    });
+    let ultimoFrame = start;
     const tick = (now: number) => {
+      monitor.registrarFrame(now - ultimoFrame);
+      ultimoFrame = now;
       const t = (now - start) / 1000;
-      if (!reduced) {
+      if (!reduced && perfil.rotacaoAutomatica) {
         sweep.rotation.z = t * 0.9;
         blips.forEach((blip, i) => {
           const s = 1 + 0.35 * Math.sin(t * 2.4 + i * 1.7);
@@ -170,16 +181,17 @@ export function Radar3D({ size = 320 }: { size?: number }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      renderer.domElement.removeEventListener('webglcontextlost', aoPerderContexto);
       if (!reduced) host.removeEventListener('pointermove', onPointer);
       renderer.dispose();
       host.removeChild(renderer.domElement);
     };
-  }, [size]);
+  }, [size, tierInicial, webglOk]);
 
   if (!webglOk) {
     // Radar 2D (SVG) — o veredito nunca depende do 3D.
     return (
-      <div role="img" aria-label="Radar de detecção de golpes" className="relative mx-auto" style={{ width: size, height: size }}>
+      <div role="img" aria-label="Radar de detecção de golpes" className="relative mx-auto" data-fallback-sem-webgl="true" data-gpu-tier={tierInicial} style={{ width: size, height: size }}>
         <svg viewBox="0 0 200 200" className="h-full w-full">
           <circle cx="100" cy="100" r="96" fill="#431407" />
           <circle cx="100" cy="100" r="72" fill="none" stroke="#fbbf24" strokeOpacity="0.4" />
@@ -198,5 +210,5 @@ export function Radar3D({ size = 320 }: { size?: number }) {
     );
   }
 
-  return <div ref={hostRef} aria-hidden="true" style={{ width: size, height: size }} className="mx-auto" />;
+  return <div ref={hostRef} aria-hidden="true" data-gpu-tier={tierInicial} style={{ width: size, height: size }} className="mx-auto" />;
 }
