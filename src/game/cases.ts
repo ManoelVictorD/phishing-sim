@@ -33,7 +33,7 @@ export const CASES: GameCase[] = [
       },
       {
         label: 'O link não é da TIM',
-        detail: 'O endereço é accdntlm.site — o site oficial da TIM é tim.com.br. Um .site se passando por operadora é golpe.',
+        detail: 'O endereço é accdntlm.site, o site oficial da TIM é tim.com.br. Um .site se passando por operadora é golpe.',
       },
       {
         label: 'Ameaça de bloqueio de CPF',
@@ -41,7 +41,7 @@ export const CASES: GameCase[] = [
       },
     ],
     tip: 'Não clique. Bloqueie o número, denuncie como spam e, se ficou em dúvida, abra o app oficial da TIM (nunca pelo link da mensagem).',
-    source: 'Golpe real recebido pelo autor em 06/12/2026 — inspirou o projeto.',
+    source: 'Golpe real recebido pelo autor em 06/12/2026, inspirou o projeto.',
   },
   {
     id: 'wa-premio-caixa',
@@ -64,10 +64,10 @@ export const CASES: GameCase[] = [
       },
       {
         label: 'O link não é da Caixa',
-        detail: 'O endereço é caixa-premios.com — o site oficial é caixa.gov.br. Caixa não sorteia prêmio por WhatsApp.',
+        detail: 'O endereço é caixa-premios.com, o site oficial é caixa.gov.br. Caixa não sorteia prêmio por WhatsApp.',
       },
     ],
-    tip: 'Prêmio que pede dado ou pagamento para liberar não é prêmio — é golpe. Apague e bloqueie.',
+    tip: 'Prêmio que pede dado ou pagamento para liberar não é prêmio, é golpe. Apague e bloqueie.',
     source: 'Adaptado de golpe de falso prêmio que circulou no Brasil em 2026.',
   },
   {
@@ -82,7 +82,7 @@ export const CASES: GameCase[] = [
     signals: [
       {
         label: 'Pede o código de 6 dígitos',
-        detail: 'Esse código é a senha da sua conta. Quem pede o código quer ROUBAR o seu WhatsApp — é o golpe clássico de tomada de conta.',
+        detail: 'Esse código é a senha da sua conta. Quem pede o código quer ROUBAR o seu WhatsApp, é o golpe clássico de tomada de conta.',
       },
       {
         label: 'O WhatsApp não avisa assim',
@@ -93,7 +93,7 @@ export const CASES: GameCase[] = [
         detail: 'O prazo curto é para você mandar o código sem pensar. Conta de verdade não some em 2 horas.',
       },
     ],
-    tip: 'NUNCA compartilhe código de verificação com ninguém — nem com quem diz ser suporte. Ative a verificação em duas etapas no WhatsApp.',
+    tip: 'NUNCA compartilhe código de verificação com ninguém, nem com quem diz ser suporte. Ative a verificação em duas etapas no WhatsApp.',
     source: 'Adaptado do golpe de tomada de conta de WhatsApp, o mais comum do Brasil em 2026.',
   },
   {
@@ -117,7 +117,7 @@ export const CASES: GameCase[] = [
       },
       {
         label: 'Contato só por WhatsApp e link estranho',
-        detail: 'Vaga real tem empresa com CNPJ, site oficial e processo seletivo — não um link solto no WhatsApp.',
+        detail: 'Vaga real tem empresa com CNPJ, site oficial e processo seletivo, não um link solto no WhatsApp.',
       },
     ],
     tip: 'Desconfie de vaga que pede pagamento. Confira a empresa no site oficial e nunca pague para ser contratado.',
@@ -134,12 +134,12 @@ export const CASES: GameCase[] = [
     difficulty: 'dificil',
     signals: [
       {
-        label: 'O pedido parece humano — e é por isso que funciona',
+        label: 'O pedido parece humano, e é por isso que funciona',
         detail: 'O golpe do Pix errado usa pena e pressa. A pessoa inventa que “caiu errado” e pede a devolução para a chave DELA.',
       },
       {
         label: 'Devolver Pix não é por chave solta',
-        detail: 'Se um Pix cair errado de verdade, a devolução é feita pelo botão de devolver no extrato do seu banco — nunca digitando uma chave que um estranho mandou.',
+        detail: 'Se um Pix cair errado de verdade, a devolução é feita pelo botão de devolver no extrato do seu banco, nunca digitando uma chave que um estranho mandou.',
       },
       {
         label: 'Você não recebeu nada para conferir',
@@ -165,7 +165,7 @@ export const CASES: GameCase[] = [
       },
       {
         label: 'Pedido de segredo',
-        detail: '“Não conta para o pai” é para isolar você — sem ninguém para conferir, fica mais fácil cair.',
+        detail: '“Não conta para o pai” é para isolar você, sem ninguém para conferir, fica mais fácil cair.',
       },
       {
         label: 'Urgência + Pix',
@@ -188,11 +188,11 @@ export const CASES: GameCase[] = [
     signals: [
       {
         label: 'Correios não cobra taxa por WhatsApp',
-        detail: 'Taxa de entrega, quando existe, aparece no rastreio oficial (correios.com.br) — nunca num link de WhatsApp.',
+        detail: 'Taxa de entrega, quando existe, aparece no rastreio oficial (correios.com.br), nunca num link de WhatsApp.',
       },
       {
         label: 'O link não é dos Correios',
-        detail: 'O endereço é correios-entrega.site — o oficial é correios.com.br. O .site entregando o golpe.',
+        detail: 'O endereço é correios-entrega.site, o oficial é correios.com.br. O .site entregando o golpe.',
       },
       {
         label: 'Prazo de 12 horas',
@@ -215,7 +215,7 @@ export const CASES: GameCase[] = [
     signals: [
       {
         label: 'O link não é da Claro',
-        detail: 'O endereço é claro-faturas.com — o oficial é claro.com.br. Golpista registra domínio parecido para enganar no susto.',
+        detail: 'O endereço é claro-faturas.com, o oficial é claro.com.br. Golpista registra domínio parecido para enganar no susto.',
       },
       {
         label: 'Boleto por link de WhatsApp',
@@ -223,7 +223,7 @@ export const CASES: GameCase[] = [
       },
       {
         label: 'Ameaça de bloqueio imediato',
-        detail: 'Linha não é bloqueada de um dia para o outro por uma fatura — e o aviso real vem pelo app oficial.',
+        detail: 'Linha não é bloqueada de um dia para o outro por uma fatura, e o aviso real vem pelo app oficial.',
       },
     ],
     tip: 'Boleto só no app oficial da operadora ou no site digitado por você. Pagou boleto falso, o dinheiro não volta.',
@@ -248,7 +248,7 @@ export const CASES: GameCase[] = [
       },
       {
         label: 'O link não é do Bradesco',
-        detail: 'O endereço é bradesco-seguranca.com — o oficial é bradesco.com.br. Qualquer um pode registrar um domínio com o nome do banco.',
+        detail: 'O endereço é bradesco-seguranca.com, o oficial é bradesco.com.br. Qualquer um pode registrar um domínio com o nome do banco.',
       },
       {
         label: 'Remetente de SMS é falsificável',
@@ -275,14 +275,14 @@ export const CASES: GameCase[] = [
       },
       {
         label: 'Domínio .top',
-        detail: 'O endereço é premio-apple.top — Apple é apple.com. TLDs como .top e .xyz são os favoritos dos golpistas.',
+        detail: 'O endereço é premio-apple.top, Apple é apple.com. TLDs como .top e .xyz são os favoritos dos golpistas.',
       },
       {
         label: 'Prazo de 24 horas',
         detail: '“Antes que expire” é pressão para você clicar sem pensar. Prêmio de verdade não expira em um dia.',
       },
     ],
-    tip: 'Apague. Prêmio por SMS com link para resgatar é golpe — sempre.',
+    tip: 'Apague. Prêmio por SMS com link para resgatar é golpe, sempre.',
     source: 'Adaptado de golpe de falso prêmio por SMS, comum no Brasil em 2026.',
   },
   {
@@ -298,11 +298,11 @@ export const CASES: GameCase[] = [
     signals: [
       {
         label: 'O link não é dos Correios',
-        detail: 'O endereço é correios-pagamento.site — o oficial é correios.com.br.',
+        detail: 'O endereço é correios-pagamento.site, o oficial é correios.com.br.',
       },
       {
         label: 'Taxa sem código de rastreio',
-        detail: 'Mensagem de verdade cita o código de rastreio da sua encomenda. Esta não cita nada — é disparo em massa.',
+        detail: 'Mensagem de verdade cita o código de rastreio da sua encomenda. Esta não cita nada, é disparo em massa.',
       },
       {
         label: 'SMS com link de pagamento',
@@ -328,7 +328,7 @@ export const CASES: GameCase[] = [
       },
       {
         label: 'O golpe está no telefone',
-        detail: 'Ligando para esse 0800, um falso atendente vai pedir seus dados e senhas para “cancelar a fraude” — e usar tudo contra você.',
+        detail: 'Ligando para esse 0800, um falso atendente vai pedir seus dados e senhas para “cancelar a fraude”, e usar tudo contra você.',
       },
       {
         label: 'Medo como isca',
@@ -351,15 +351,15 @@ export const CASES: GameCase[] = [
     signals: [
       {
         label: 'INSS não libera benefício por SMS com link',
-        detail: 'Benefício do INSS é consultado no app Meu INSS ou no site gov.br — nunca por link de SMS.',
+        detail: 'Benefício do INSS é consultado no app Meu INSS ou no site gov.br, nunca por link de SMS.',
       },
       {
         label: 'O link não é do governo',
-        detail: 'O endereço é inss-gov.xyz — o oficial é gov.br. O .xyz denuncia o golpe.',
+        detail: 'O endereço é inss-gov.xyz, o oficial é gov.br. O .xyz denuncia o golpe.',
       },
       {
         label: 'Valor exato para parecer real',
-        detail: 'R$ 1.412,00 é o salário mínimo — o golpista usa um valor crível para a isca parecer oficial.',
+        detail: 'R$ 1.412,00 é o salário mínimo, o golpista usa um valor crível para a isca parecer oficial.',
       },
     ],
     tip: 'Benefício do INSS: só no app Meu INSS ou no gov.br. SMS com link pedindo dados é golpe.',
@@ -378,7 +378,7 @@ export const CASES: GameCase[] = [
     signals: [
       {
         label: 'Não diz qual cartão nem qual banco',
-        detail: 'Fatura de verdade cita o banco e os últimos dígitos do cartão. Esta mensagem serve para qualquer pessoa — é disparo em massa.',
+        detail: 'Fatura de verdade cita o banco e os últimos dígitos do cartão. Esta mensagem serve para qualquer pessoa, é disparo em massa.',
       },
       {
         label: 'Boleto por link de SMS',
@@ -389,7 +389,7 @@ export const CASES: GameCase[] = [
         detail: '“Vence hoje” + “juros” + “bloqueio” é a combinação para você pagar sem conferir.',
       },
     ],
-    tip: 'Fatura: só no app do banco. Boleto que chega por SMS é golpe — pagou, o dinheiro não volta.',
+    tip: 'Fatura: só no app do banco. Boleto que chega por SMS é golpe, pagou, o dinheiro não volta.',
     source: 'Adaptado de golpe de falso boleto de fatura por SMS, comum no Brasil em 2026.',
   },
   {
@@ -405,15 +405,15 @@ export const CASES: GameCase[] = [
     signals: [
       {
         label: 'O susto é a isca',
-        detail: '“Compra de R$ 2.899 aprovada” assusta — e com medo a pessoa clica no link para “cancelar”. É exatamente o que o golpista quer.',
+        detail: '“Compra de R$ 2.899 aprovada” assusta, e com medo a pessoa clica no link para “cancelar”. É exatamente o que o golpista quer.',
       },
       {
         label: 'O link não é do Itaú',
-        detail: 'O endereço é itau-seguranca.top — o oficial é itau.com.br. O site falso vai pedir senha e dados do cartão.',
+        detail: 'O endereço é itau-seguranca.top, o oficial é itau.com.br. O site falso vai pedir senha e dados do cartão.',
       },
       {
         label: 'Banco não cancela compra por link',
-        detail: 'Compra desconhecida se resolve NO APP do banco (contestar a compra) ou ligando no número do verso do cartão — nunca por link de SMS.',
+        detail: 'Compra desconhecida se resolve NO APP do banco (contestar a compra) ou ligando no número do verso do cartão, nunca por link de SMS.',
       },
     ],
     tip: 'Compra que você não reconhece? Abra o app do banco e conteste por lá. Nunca clique no link do SMS.',

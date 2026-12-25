@@ -46,7 +46,7 @@ export function CompanyScreen({ data, onAddEmployee, onRemoveEmployee, onPlay, o
     setError('');
   };
 
-  const pct = (v: number | null): string => (v === null ? '—' : `${Math.round(v * 100)}%`);
+  const pct = (v: number | null): string => (v === null ? '-' : `${Math.round(v * 100)}%`);
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-16">
@@ -64,7 +64,7 @@ export function CompanyScreen({ data, onAddEmployee, onRemoveEmployee, onPlay, o
 
       <p className="mt-3 rounded-2xl border-2 border-amber-brand bg-cream-2 px-4 py-3 text-sm leading-relaxed text-stone-800">
         Treine a equipe no mesmo aparelho: cadastre cada funcionário (só o primeiro nome ou apelido),
-        ele joga uma partida e o relatório mostra quem precisa de mais treino — e em qual canal.
+        ele joga uma partida e o relatório mostra quem precisa de mais treino, e em qual canal.
         <strong> Nada sai deste aparelho.</strong>
       </p>
 
@@ -151,7 +151,7 @@ export function CompanyScreen({ data, onAddEmployee, onRemoveEmployee, onPlay, o
         </div>
         {report.length === 0 || report.every((r) => r.games === 0) ? (
           <p className="px-5 py-4 text-sm text-stone-600">
-            Sem resultados ainda — cadastre um funcionário e clique em “Jogar”.
+            Sem resultados ainda, cadastre um funcionário e clique em “Jogar”.
           </p>
         ) : (
           <div className="overflow-x-auto">
@@ -178,7 +178,7 @@ export function CompanyScreen({ data, onAddEmployee, onRemoveEmployee, onPlay, o
                     <td className="px-3 py-3 text-center">{pct(r.byChannel.whatsapp)}</td>
                     <td className="px-3 py-3 text-center">{pct(r.byChannel.sms)}</td>
                     <td className="px-3 py-3 text-center">{pct(r.byChannel.email)}</td>
-                    <td className="px-4 py-3">{r.weakestCategory ? CATEGORY_LABEL[r.weakestCategory] : '—'}</td>
+                    <td className="px-4 py-3">{r.weakestCategory ? CATEGORY_LABEL[r.weakestCategory] : '-'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -188,7 +188,7 @@ export function CompanyScreen({ data, onAddEmployee, onRemoveEmployee, onPlay, o
       </div>
 
       <p className="mt-4 text-center text-xs text-stone-500">
-        Só o primeiro nome é guardado, só neste aparelho. Apague quando quiser — o relatório some junto.
+        Só o primeiro nome é guardado, só neste aparelho. Apague quando quiser, o relatório some junto.
       </p>
       <div className="mt-3 text-center">
         <button

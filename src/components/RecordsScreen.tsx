@@ -55,7 +55,7 @@ export function RecordsScreen({ records, onClear, onBack }: RecordsScreenProps) 
         <StatCard value={String(records.bestScore)} label="melhor pontuação" />
         <StatCard value={`${records.bestCombo}x`} label="melhor combo" />
         <StatCard value={String(records.gamesPlayed)} label="partidas" />
-        <StatCard value={records.totalAnswered > 0 ? `${Math.round(overall * 100)}%` : '—'} label="precisão geral" />
+        <StatCard value={records.totalAnswered > 0 ? `${Math.round(overall * 100)}%` : '-'} label="precisão geral" />
       </div>
 
       <div className="mt-4 rounded-2xl border-2 border-terra-800/15 bg-white px-5 py-4">
@@ -88,7 +88,7 @@ export function RecordsScreen({ records, onClear, onBack }: RecordsScreenProps) 
       <div className="mt-4 rounded-2xl border-2 border-terra-800/15 bg-white px-5 py-4">
         <h2 className="font-display text-lg font-black text-terra-900">Últimas partidas</h2>
         {records.recentAccuracy.length === 0 ? (
-          <p className="mt-2 text-sm text-stone-600">Nenhuma partida ainda — jogue a primeira e volte aqui.</p>
+          <p className="mt-2 text-sm text-stone-600">Nenhuma partida ainda, jogue a primeira e volte aqui.</p>
         ) : (
           <div className="mt-3 flex items-end gap-2" role="img" aria-label={`Precisão das últimas ${records.recentAccuracy.length} partidas`}>
             {records.recentAccuracy.map((acc, i) => (

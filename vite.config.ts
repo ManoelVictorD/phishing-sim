@@ -24,7 +24,7 @@ export default defineConfig({
       manifest: {
         background_color: '#fffbeb',
         description:
-          'Phishing Sim — jogo de treino anti-golpe em pt-BR: receba mensagens de WhatsApp, SMS e e-mail e aprenda a reconhecer fraudes jogando. Offline, grátis, sem conta.',
+          'Phishing Sim, jogo de treino anti-golpe em pt-BR: receba mensagens de WhatsApp, SMS e e-mail e aprenda a reconhecer fraudes jogando. Offline, grátis, sem conta.',
         display: 'standalone',
         icons: [
           {
@@ -47,7 +47,7 @@ export default defineConfig({
           },
         ],
         lang: 'pt-BR',
-        name: 'Phishing Sim — treino anti-golpe',
+        name: 'Phishing Sim, treino anti-golpe',
         short_name: 'Phishing Sim',
         start_url: '/phishing-sim/',
         theme_color: '#7c2d12',

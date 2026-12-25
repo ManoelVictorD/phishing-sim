@@ -107,7 +107,7 @@ export default function App() {
     const pool = ALL_CASES.filter((c) => c.channel === channel);
     setSession({
       deck: buildDeck({ channel, rounds: Math.min(10, pool.length) }),
-      title: `Treino — ${CHANNEL_LABEL[channel]}`,
+      title: `Treino, ${CHANNEL_LABEL[channel]}`,
       employee: null,
     });
     setScreen('playing');
@@ -116,7 +116,7 @@ export default function App() {
   const startCompanyGame = useCallback((employee: Employee) => {
     setSession({
       deck: buildDeck({ rounds: 10 }),
-      title: `Treino — ${employee.name}`,
+      title: `Treino, ${employee.name}`,
       employee,
     });
     setScreen('playing');
@@ -177,7 +177,7 @@ export default function App() {
         <div data-estado="erro" role="alert" className="mx-auto mt-4 max-w-3xl rounded-2xl border border-red-300 bg-red-50 p-5">
           <h2 className="font-display text-xl font-black text-red-900">Os recordes salvos estavam corrompidos</h2>
           <p className="mt-1 text-sm text-red-900">
-            Não foi possível recuperar os recordes deste aparelho — eles não passaram na validação.
+            Não foi possível recuperar os recordes deste aparelho, eles não passaram na validação.
             Apague os dados corrompidos e comece um recorde novo.
           </p>
           <button

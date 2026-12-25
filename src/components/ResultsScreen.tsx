@@ -14,10 +14,10 @@ interface ResultsScreenProps {
 
 const GRADE_TEXT: Record<GameResult['grade'], { title: string; text: string }> = {
   S: { title: 'Impecável!', text: 'Você não caiu em nenhuma isca. O golpe nem tenta mais com você.' },
-  A: { title: 'Olho treinado!', text: 'Quase lá — revise o que errou e a próxima é nota S.' },
+  A: { title: 'Olho treinado!', text: 'Quase lá, revise o que errou e a próxima é nota S.' },
   B: { title: 'Bom começo!', text: 'Você já desconfia do básico. Treine o canal mais fraco abaixo.' },
   C: { title: 'Dá para melhorar!', text: 'Metade das iscas passou. Leia os sinais com calma na próxima.' },
-  D: { title: 'O golpe agradece…', text: 'Desta vez ele ganhou. Jogue de novo — cada rodada ensina um sinal novo.' },
+  D: { title: 'O golpe agradece…', text: 'Desta vez ele ganhou. Jogue de novo, cada rodada ensina um sinal novo.' },
 };
 
 function accuracyBar(label: string, correct: number, total: number) {
@@ -89,7 +89,7 @@ export function ResultsScreen({ result, level, xpToNext, onPlayAgain, onHome }: 
             +{result.xpEarned} XP nesta partida.
             {xpToNext > 0
               ? ` Faltam ${xpToNext} XP para o próximo nível.`
-              : ' Você chegou ao nível máximo — agora ensine os outros.'}
+              : ' Você chegou ao nível máximo, agora ensine os outros.'}
           </p>
           {result.weakestChannel ? (
             <p className="mt-2 rounded-xl border-2 border-amber-brand bg-cream-2 px-3.5 py-2.5 text-sm leading-relaxed text-stone-800">
@@ -97,7 +97,7 @@ export function ResultsScreen({ result, level, xpToNext, onPlayAgain, onHome }: 
               <strong>{CHANNEL_LABEL[result.weakestChannel]}</strong>
               {result.weakestCategory ? (
                 <>
-                  {' '}— e a categoria mais fraca foi <strong>{CATEGORY_LABEL[result.weakestCategory]}</strong>
+                  {' '}, e a categoria mais fraca foi <strong>{CATEGORY_LABEL[result.weakestCategory]}</strong>
                 </>
               ) : null}
               . Use o treino por canal na tela inicial.

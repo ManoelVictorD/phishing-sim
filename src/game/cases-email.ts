@@ -10,7 +10,7 @@ export const EMAIL_CASES: GameCase[] = [
     channel: 'email',
     sender: 'Bradesco',
     senderDetail: 'bradesco@bradesco-seguranca.com',
-    subject: 'Atualize seus dados cadastrais — ação necessária',
+    subject: 'Atualize seus dados cadastrais, ação necessária',
     body: 'Prezado(a) cliente, identificamos dados desatualizados em sua conta. Para evitar o bloqueio, atualize seus dados cadastrais clicando no botão abaixo. O prazo é de 48 horas.',
     link: 'bradesco-seguranca.com/atualizar',
     isScam: true,
@@ -19,7 +19,7 @@ export const EMAIL_CASES: GameCase[] = [
     signals: [
       {
         label: 'O e-mail do remetente não é do banco',
-        detail: 'O remetente é bradesco-seguranca.com — o oficial é bradesco.com.br. O nome “Bradesco” na tela é fácil de falsificar; o domínio, não.',
+        detail: 'O remetente é bradesco-seguranca.com, o oficial é bradesco.com.br. O nome “Bradesco” na tela é fácil de falsificar; o domínio, não.',
       },
       {
         label: 'Banco não pede atualização por e-mail',
@@ -47,11 +47,11 @@ export const EMAIL_CASES: GameCase[] = [
     signals: [
       {
         label: 'O remetente não é da Netflix',
-        detail: 'O e-mail é netflix-billing.top — a Netflix real manda de netflix.com. O .top denuncia.',
+        detail: 'O e-mail é netflix-billing.top, a Netflix real manda de netflix.com. O .top denuncia.',
       },
       {
         label: 'Pagamento só no site oficial',
-        detail: 'Problema de pagamento se resolve entrando na sua conta pelo app ou digitando netflix.com — nunca por link de e-mail.',
+        detail: 'Problema de pagamento se resolve entrando na sua conta pelo app ou digitando netflix.com, nunca por link de e-mail.',
       },
       {
         label: 'Medo de perder o acesso',
@@ -66,7 +66,7 @@ export const EMAIL_CASES: GameCase[] = [
     channel: 'email',
     sender: 'ENEL',
     senderDetail: 'cobranca@enel-pagamentos.site',
-    subject: 'Sua conta de luz está vencida — evite o corte',
+    subject: 'Sua conta de luz está vencida, evite o corte',
     body: 'Prezado cliente, sua conta de energia no valor de R$ 312,45 está vencida. Efetue o pagamento pelo link abaixo para evitar o corte do fornecimento.',
     link: 'enel-pagamentos.site/boleto',
     isScam: true,
@@ -75,11 +75,11 @@ export const EMAIL_CASES: GameCase[] = [
     signals: [
       {
         label: 'O remetente não é da Enel',
-        detail: 'O e-mail é enel-pagamentos.site — a Enel usa enel.com.br. Domínio .site cobrando conta de luz é golpe.',
+        detail: 'O e-mail é enel-pagamentos.site, a Enel usa enel.com.br. Domínio .site cobrando conta de luz é golpe.',
       },
       {
         label: 'Ameaça de corte imediato',
-        detail: 'Corte de energia tem aviso prévio formal e prazo legal — não acontece por um e-mail com link.',
+        detail: 'Corte de energia tem aviso prévio formal e prazo legal, não acontece por um e-mail com link.',
       },
       {
         label: 'Boleto por link de e-mail',
@@ -103,7 +103,7 @@ export const EMAIL_CASES: GameCase[] = [
     signals: [
       {
         label: 'Pix não precisa de confirmação por link',
-        detail: 'Pix cai direto na conta — não existe “confirmar recebimento” por link. Quem pede isso quer seus dados bancários.',
+        detail: 'Pix cai direto na conta, não existe “confirmar recebimento” por link. Quem pede isso quer seus dados bancários.',
       },
       {
         label: 'Não existe “Pix Central”',
@@ -114,7 +114,7 @@ export const EMAIL_CASES: GameCase[] = [
         detail: 'R$ 1.850,00 “de graça” é a isca. A curiosidade faz clicar antes de pensar.',
       },
     ],
-    tip: 'Pix recebido aparece no extrato do app do banco — sem link, sem confirmação. E-mail sobre Pix com link é golpe.',
+    tip: 'Pix recebido aparece no extrato do app do banco, sem link, sem confirmação. E-mail sobre Pix com link é golpe.',
     source: 'Adaptado de golpe de falso Pix recebido por e-mail, comum no Brasil em 2026.',
   },
   {
@@ -158,7 +158,7 @@ export const EMAIL_CASES: GameCase[] = [
     signals: [
       {
         label: 'O remetente não é da SHEIN',
-        detail: 'O e-mail é shein-entrega.site — a SHEIN usa shein.com. O domínio .site entrega o golpe.',
+        detail: 'O e-mail é shein-entrega.site, a SHEIN usa shein.com. O domínio .site entrega o golpe.',
       },
       {
         label: 'Taxa de alfândega não se paga por link de e-mail',
@@ -166,7 +166,7 @@ export const EMAIL_CASES: GameCase[] = [
       },
       {
         label: 'Sem número do pedido',
-        detail: 'E-mail de verdade cita o número do seu pedido. Este não cita nada — é disparo em massa.',
+        detail: 'E-mail de verdade cita o número do seu pedido. Este não cita nada, é disparo em massa.',
       },
     ],
     tip: 'Encomenda retida? Confira no rastreio oficial dos Correios, com o código do pedido. E-mail com link de taxa é golpe.',
@@ -189,7 +189,7 @@ export const EMAIL_CASES: GameCase[] = [
       },
       {
         label: 'Taxa para receber é golpe',
-        detail: '“Pague R$ 499 para receber R$ 2,4 milhões” é a isca: o golpista só quer os R$ 499 — e os seus dados.',
+        detail: '“Pague R$ 499 para receber R$ 2,4 milhões” é a isca: o golpista só quer os R$ 499, e os seus dados.',
       },
       {
         label: 'Você não jogou',
@@ -204,7 +204,7 @@ export const EMAIL_CASES: GameCase[] = [
     channel: 'email',
     sender: 'Leilão Carros Brasil',
     senderDetail: 'vendas@leilao-carros-ofertas.com',
-    subject: 'Onix 2023 por R$ 18.900 — só hoje!',
+    subject: 'Onix 2023 por R$ 18.900, só hoje!',
     body: 'Oportunidade única: Chevrolet Onix 2023, único dono, por apenas R$ 18.900 (tabela: R$ 72.000). Para reservar, pague o sinal de R$ 1.000 via Pix. O carro está em nosso pátio em São Paulo.',
     isScam: true,
     category: 'servico',
@@ -231,8 +231,8 @@ export const EMAIL_CASES: GameCase[] = [
     channel: 'email',
     sender: 'Nubank',
     senderDetail: 'faturas@nubank-seguro.com',
-    subject: 'Fatura do seu cartão disponível — boleto em anexo',
-    body: 'Olá! Sua fatura fechou. O boleto está em anexo — pague até o vencimento para evitar juros. Qualquer dúvida, responda este e-mail.',
+    subject: 'Fatura do seu cartão disponível, boleto em anexo',
+    body: 'Olá! Sua fatura fechou. O boleto está em anexo, pague até o vencimento para evitar juros. Qualquer dúvida, responda este e-mail.',
     link: 'nubank-seguro.com/boleto',
     isScam: true,
     category: 'boleto',
@@ -240,18 +240,18 @@ export const EMAIL_CASES: GameCase[] = [
     signals: [
       {
         label: 'O remetente não é do Nubank',
-        detail: 'O e-mail é nubank-seguro.com — o oficial é nubank.com.br. Um hífen a mais e o golpe passa.',
+        detail: 'O e-mail é nubank-seguro.com, o oficial é nubank.com.br. Um hífen a mais e o golpe passa.',
       },
       {
         label: 'Sem valor, sem vencimento, sem final do cartão',
-        detail: 'Fatura de verdade cita o valor, o vencimento e os últimos dígitos do cartão. Esta é genérica — serve para qualquer pessoa.',
+        detail: 'Fatura de verdade cita o valor, o vencimento e os últimos dígitos do cartão. Esta é genérica, serve para qualquer pessoa.',
       },
       {
         label: 'Boleto em anexo de e-mail',
         detail: 'O Nubank não manda boleto em anexo por e-mail. A fatura real está no app, com o valor exato da sua conta.',
       },
     ],
-    tip: 'Fatura: só no app do banco. E-mail com boleto em anexo ou link é golpe — pagou, o dinheiro não volta.',
+    tip: 'Fatura: só no app do banco. E-mail com boleto em anexo ou link é golpe, pagou, o dinheiro não volta.',
     source: 'Adaptado de phishing de fatura de cartão por e-mail, comum no Brasil em 2026.',
   },
 
@@ -276,7 +276,7 @@ export const EMAIL_CASES: GameCase[] = [
       },
       {
         label: 'O canal de contestação é o telefone oficial',
-        detail: 'Ela manda ligar para o 4004-4828 — o número oficial do Itaú, que você pode conferir no verso do cartão.',
+        detail: 'Ela manda ligar para o 4004-4828, o número oficial do Itaú, que você pode conferir no verso do cartão.',
       },
     ],
     tip: 'Aviso de compra do banco, sem link e sem pedir dado, é legítimo. Se a compra não for sua, conteste no app do banco.',
@@ -302,7 +302,7 @@ export const EMAIL_CASES: GameCase[] = [
       },
       {
         label: 'Remetente conhecido',
-        detail: 'É a conta oficial da loja onde você comprou — o mesmo canal das mensagens anteriores do pedido.',
+        detail: 'É a conta oficial da loja onde você comprou, o mesmo canal das mensagens anteriores do pedido.',
       },
     ],
     tip: 'Confirmação de entrega sem link e sem pedido de pagamento é normal. Na dúvida, confira no app da loja.',
@@ -328,7 +328,7 @@ export const EMAIL_CASES: GameCase[] = [
       },
       {
         label: 'Contexto que você reconhece',
-        detail: 'Você marcou essa consulta — a mensagem é a continuação de algo que você já fez.',
+        detail: 'Você marcou essa consulta, a mensagem é a continuação de algo que você já fez.',
       },
     ],
     tip: 'Lembrete de consulta com detalhes que você reconhece é legítimo. Na dúvida, ligue no número que você já tem da clínica.',
@@ -350,7 +350,7 @@ export const EMAIL_CASES: GameCase[] = [
       },
       {
         label: 'Canal que você já conhece',
-        detail: 'Chegou no grupo oficial da escola, o mesmo de sempre — não num número novo e desconhecido.',
+        detail: 'Chegou no grupo oficial da escola, o mesmo de sempre, não num número novo e desconhecido.',
       },
       {
         label: 'Nada a pagar, nada a clicar',
@@ -376,11 +376,11 @@ export const EMAIL_CASES: GameCase[] = [
       },
       {
         label: 'Manda acompanhar no APP',
-        detail: 'Em vez de link, ela aponta para o app oficial da transportadora — o caminho seguro.',
+        detail: 'Em vez de link, ela aponta para o app oficial da transportadora, o caminho seguro.',
       },
       {
         label: 'Contexto real',
-        detail: 'Você tem uma entrega a caminho — a mensagem combina com algo que você está esperando.',
+        detail: 'Você tem uma entrega a caminho, a mensagem combina com algo que você está esperando.',
       },
     ],
     tip: 'Aviso de entrega sem link e sem cobrança é legítimo. Acompanhe sempre no app oficial.',
@@ -402,7 +402,7 @@ export const EMAIL_CASES: GameCase[] = [
       },
       {
         label: 'Sem link e sem boleto',
-        detail: 'Ela não manda boleto nem link — manda pagar PELO APP do banco. É o caminho seguro.',
+        detail: 'Ela não manda boleto nem link, manda pagar PELO APP do banco. É o caminho seguro.',
       },
       {
         label: 'Sem urgência falsa',
@@ -424,7 +424,7 @@ export const EMAIL_CASES: GameCase[] = [
     signals: [
       {
         label: 'Confirma algo que você agendou',
-        detail: 'Data e hora exatas do agendamento que você fez — não é uma surpresa do nada.',
+        detail: 'Data e hora exatas do agendamento que você fez, não é uma surpresa do nada.',
       },
       {
         label: 'O endereço citado é .gov.br',
@@ -443,7 +443,7 @@ export const EMAIL_CASES: GameCase[] = [
     channel: 'email',
     sender: 'Amazon.com.br',
     senderDetail: 'auto-confirm@amazon.com.br',
-    subject: 'Pedido confirmado — Nota Fiscal disponível',
+    subject: 'Pedido confirmado, Nota Fiscal disponível',
     body: 'Olá! Seu pedido #701-1234567-8901234 foi confirmado. Total: R$ 249,90. A nota fiscal está disponível na sua conta, na seção Meus Pedidos. Obrigado por comprar na Amazon.',
     isScam: false,
     category: 'legitimo',
@@ -451,7 +451,7 @@ export const EMAIL_CASES: GameCase[] = [
     signals: [
       {
         label: 'O remetente é amazon.com.br',
-        detail: 'O domínio é o oficial da Amazon Brasil. Golpista usa domínio parecido — este é o certo.',
+        detail: 'O domínio é o oficial da Amazon Brasil. Golpista usa domínio parecido, este é o certo.',
       },
       {
         label: 'Cita o número do pedido e o valor',
@@ -459,7 +459,7 @@ export const EMAIL_CASES: GameCase[] = [
       },
       {
         label: 'Sem botão de pagamento, sem anexo suspeito',
-        detail: 'Ela não pede para pagar nada — a nota fiscal está NA SUA CONTA, não em anexo estranho.',
+        detail: 'Ela não pede para pagar nada, a nota fiscal está NA SUA CONTA, não em anexo estranho.',
       },
     ],
     tip: 'Confirmação de compra com número do pedido e remetente oficial é legítima. Confira sempre na sua conta, nunca por link.',
@@ -471,14 +471,14 @@ export const EMAIL_CASES: GameCase[] = [
     sender: 'Banco do Brasil',
     senderDetail: 'relacionamento@bb.com.br',
     subject: 'Seu extrato mensal está disponível',
-    body: 'Olá! O extrato de novembro já está disponível. Acesse pelo aplicativo oficial do Banco do Brasil, na seção Extratos. Este e-mail é só um aviso — não responda.',
+    body: 'Olá! O extrato de novembro já está disponível. Acesse pelo aplicativo oficial do Banco do Brasil, na seção Extratos. Este e-mail é só um aviso, não responda.',
     isScam: false,
     category: 'legitimo',
     difficulty: 'facil',
     signals: [
       {
         label: 'O remetente é bb.com.br',
-        detail: 'Domínio oficial do Banco do Brasil. E o e-mail avisa que não é para responder — golpe sempre quer resposta ou clique.',
+        detail: 'Domínio oficial do Banco do Brasil. E o e-mail avisa que não é para responder, golpe sempre quer resposta ou clique.',
       },
       {
         label: 'Manda acessar pelo APP OFICIAL',
@@ -486,7 +486,7 @@ export const EMAIL_CASES: GameCase[] = [
       },
       {
         label: 'Só um aviso, sem ação urgente',
-        detail: 'Nenhuma ameaça, nenhum prazo, nenhum pedido de dado. Aviso legítimo informa — não pressiona.',
+        detail: 'Nenhuma ameaça, nenhum prazo, nenhum pedido de dado. Aviso legítimo informa, não pressiona.',
       },
     ],
     tip: 'Aviso do banco sem link e sem pedido de dado é legítimo. Extrato: sempre no app oficial.',
@@ -497,7 +497,7 @@ export const EMAIL_CASES: GameCase[] = [
     channel: 'email',
     sender: 'Alura',
     senderDetail: 'cursos@alura.com.br',
-    subject: 'Inscrição confirmada — Curso de Excel',
+    subject: 'Inscrição confirmada, Curso de Excel',
     body: 'Sua inscrição no curso de Excel foi confirmada! As aulas começam no dia 15/12 e você pode acessar tudo pela plataforma, com o seu login. Bons estudos!',
     isScam: false,
     category: 'legitimo',
@@ -505,7 +505,7 @@ export const EMAIL_CASES: GameCase[] = [
     signals: [
       {
         label: 'Confirma algo que você fez',
-        detail: 'Você se inscreveu no curso — o e-mail é a confirmação de uma ação SUA.',
+        detail: 'Você se inscreveu no curso, o e-mail é a confirmação de uma ação SUA.',
       },
       {
         label: 'O remetente é alura.com.br',
@@ -543,7 +543,7 @@ export const EMAIL_CASES: GameCase[] = [
         detail: 'Não há nada para clicar. A ação é no seu celular, na loja oficial.',
       },
     ],
-    tip: 'App se atualiza pela loja oficial do celular — nunca por link de mensagem ou APK baixado.',
+    tip: 'App se atualiza pela loja oficial do celular, nunca por link de mensagem ou APK baixado.',
     source: 'Mensagem legítima típica de loja de aplicativos (aviso de atualização).',
   },
   {
@@ -558,7 +558,7 @@ export const EMAIL_CASES: GameCase[] = [
     signals: [
       {
         label: 'Número que você já conhece',
-        detail: 'É o número da administração, salvo no seu celular — não um número novo e desconhecido.',
+        detail: 'É o número da administração, salvo no seu celular, não um número novo e desconhecido.',
       },
       {
         label: 'Boleto no APP do condomínio, não por link',

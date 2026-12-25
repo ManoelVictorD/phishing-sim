@@ -155,7 +155,7 @@ export function MessageCard({ gameCase }: { gameCase: GameCase }) {
           <p className="mt-2 text-right text-[11px] text-stone-400">14:32 ✓✓</p>
         </div>
         <p className="mt-3 text-center text-[11px] text-stone-400">
-          As mensagens são criptografadas de ponta a ponta — mas isso não prova que o remetente é quem diz ser.
+          As mensagens são criptografadas de ponta a ponta, mas isso não prova que o remetente é quem diz ser.
         </p>
       </div>
     </div>

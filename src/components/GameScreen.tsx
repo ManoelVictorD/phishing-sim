@@ -47,7 +47,7 @@ export function GameScreen({ deck, title, onFinish, onExit }: GameScreenProps) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
         <p className="font-display text-2xl font-black text-terra-900">Não há casos nesta partida.</p>
-        <p className="mt-2 text-stone-600">O baralho veio vazio — volte e escolha outro modo.</p>
+        <p className="mt-2 text-stone-600">O baralho veio vazio, volte e escolha outro modo.</p>
         <button
           type="button"
           onClick={onExit}
@@ -136,7 +136,7 @@ export function GameScreen({ deck, title, onFinish, onExit }: GameScreenProps) {
             É golpe ou é legítimo?
           </p>
           <p className="mt-1 text-center text-sm text-stone-600">
-            Olhe o remetente, o link e a pressa — depois decida.
+            Olhe o remetente, o link e a pressa, depois decida.
           </p>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Nível de confiança">
@@ -189,17 +189,17 @@ export function GameScreen({ deck, title, onFinish, onExit }: GameScreenProps) {
               <p className="font-display text-2xl font-black">
                 {lastAnswer.correct
                   ? '✓ Você acertou!'
-                  : `✕ Era ${gameCase.isScam ? 'GOLPE' : 'LEGÍTIMO'} — você errou`}
+                  : `✕ Era ${gameCase.isScam ? 'GOLPE' : 'LEGÍTIMO'}, você errou`}
               </p>
               <p className="mt-1 text-sm font-bold opacity-90">
                 {lastAnswer.correct
                   ? `+${lastAnswer.points} pontos · ${combo >= 2 ? `${combo} acertos em sequência` : 'primeiro acerto'}`
-                  : 'Sem pontos nesta — o combo zerou. Respire e leia os sinais.'}
+                  : 'Sem pontos nesta, o combo zerou. Respire e leia os sinais.'}
               </p>
             </div>
             <div className="px-5 py-4">
               <p className="font-display text-sm font-black uppercase tracking-wide text-terra-800">
-                Por que {gameCase.isScam ? 'é golpe' : 'é legítimo'} — os sinais:
+                Por que {gameCase.isScam ? 'é golpe' : 'é legítimo'}, os sinais:
               </p>
               <ul className="mt-3 space-y-3">
                 {revealedSignals.map((signal, i) => (

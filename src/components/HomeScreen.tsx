@@ -34,7 +34,7 @@ export function HomeScreen({ records, onPlayClassic, onPlayChannel, onRecords, o
           <span className="block text-terra-600">SIM</span>
         </h1>
         <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-stone-700">
-          O golpe chega por mensagem — e você tem 10 segundos para decidir se é golpe.
+          O golpe chega por mensagem, e você tem 10 segundos para decidir se é golpe.
           Treine o olho com casos reais brasileiros e pare de cair em isca.
         </p>
       </header>
@@ -71,7 +71,7 @@ export function HomeScreen({ records, onPlayClassic, onPlayChannel, onRecords, o
         </div>
         <div className="text-right">
           <p className="font-display text-3xl font-black text-amber-brand">
-            {records.totalAnswered > 0 ? `${Math.round(overall * 100)}%` : '—'}
+            {records.totalAnswered > 0 ? `${Math.round(overall * 100)}%` : '-'}
           </p>
           <p className="text-xs text-cream/70">precisão geral</p>
         </div>
@@ -84,7 +84,7 @@ export function HomeScreen({ records, onPlayClassic, onPlayChannel, onRecords, o
           onClick={onPlayClassic}
           className="anim-float w-full rounded-3xl bg-terra-800 px-6 py-5 text-left shadow-[0_18px_40px_-12px_rgba(124,45,18,0.65)] transition hover:bg-terra-700 active:scale-[0.99]"
         >
-          <span className="font-display text-2xl font-black text-cream">▶ Jogar — 10 rodadas</span>
+          <span className="font-display text-2xl font-black text-cream">▶ Jogar, 10 rodadas</span>
           <span className="mt-1 block text-sm text-cream/80">
             Mensagens de todos os canais, misturadas. Pontos, combo e nota no final.
           </span>
@@ -92,7 +92,7 @@ export function HomeScreen({ records, onPlayClassic, onPlayChannel, onRecords, o
 
         <div>
           <p className="mb-2 font-display text-sm font-black uppercase tracking-wide text-terra-800">
-            Treino por canal — foque no seu ponto fraco
+            Treino por canal, foque no seu ponto fraco
           </p>
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             {channels.map((channel) => (
@@ -135,11 +135,11 @@ export function HomeScreen({ records, onPlayClassic, onPlayChannel, onRecords, o
         <ol className="mt-3 space-y-2.5 text-sm leading-relaxed text-stone-700">
           <li className="flex gap-3">
             <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-terra-800 font-display text-xs font-black text-amber-brand">1</span>
-            <span><strong>Leia a mensagem</strong> como ela chegou — WhatsApp, SMS ou e-mail, com o visual do canal.</span>
+            <span><strong>Leia a mensagem</strong> como ela chegou, WhatsApp, SMS ou e-mail, com o visual do canal.</span>
           </li>
           <li className="flex gap-3">
             <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-terra-800 font-display text-xs font-black text-amber-brand">2</span>
-            <span><strong>Decida:</strong> “É golpe” ou “É legítimo” — e diga o quanto tem certeza. Certeza vale mais pontos; chute vale menos.</span>
+            <span><strong>Decida:</strong> “É golpe” ou “É legítimo”, e diga o quanto tem certeza. Certeza vale mais pontos; chute vale menos.</span>
           </li>
           <li className="flex gap-3">
             <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-terra-800 font-display text-xs font-black text-amber-brand">3</span>
@@ -152,16 +152,16 @@ export function HomeScreen({ records, onPlayClassic, onPlayChannel, onRecords, o
         </ol>
         <p className="mt-3 border-t border-terra-800/10 pt-3 text-xs leading-relaxed text-stone-500">
           Os golpes do jogo são educativos: ensinam a RECONHECER, não a aplicar. Os links aparecem como texto
-          e nunca são clicáveis. O jogo roda inteiro no navegador — nada é enviado para servidor nenhum.
+          e nunca são clicáveis. O jogo roda inteiro no navegador, nada é enviado para servidor nenhum.
         </p>
       </section>
 
       <footer className="mt-6 text-center text-xs text-stone-500">
         <p>
-          Phishing Sim — jogo educativo de treino anti-golpe. Complementa o{' '}
+          Phishing Sim, jogo educativo de treino anti-golpe. Complementa o{' '}
           <strong>checa-golpe</strong> (o protetor): este é o treino.
         </p>
-        <p className="mt-1">Feito com IA Aplicada e Cybersecurity em mente — 100% local, grátis, sem conta.</p>
+        <p className="mt-1">Feito com IA Aplicada e Cybersecurity em mente, 100% local, grátis, sem conta.</p>
       </footer>
     </div>
   );

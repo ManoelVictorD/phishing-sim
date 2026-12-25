@@ -95,7 +95,7 @@ export interface Level {
 
 /** Níveis de progressão (XP acumulado em todas as partidas). */
 export const LEVELS: Level[] = [
-  { name: 'Aprendiz do Olho', minXp: 0, description: 'Começando a desconfiar de tudo — e é assim que se começa.' },
+  { name: 'Aprendiz do Olho', minXp: 0, description: 'Começando a desconfiar de tudo, e é assim que se começa.' },
   { name: 'Detetive de Mensagens', minXp: 500, description: 'Já percebe urgência falsa e remetente estranho de longe.' },
   { name: 'Caçador de Golpes', minXp: 1500, description: 'Link suspeito não passa mais. O golpe bate e volta.' },
   { name: 'Sentinela Digital', minXp: 3000, description: 'Você protege a si e a quem está ao redor.' },
