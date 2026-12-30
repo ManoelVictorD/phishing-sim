@@ -58,3 +58,16 @@ N/A só por superfície inexistente, registrado no relatório do grupo 3.
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `72a408a3d801` (`72a408a3d8011cfb04652c0217d12d56cb84f4dd`) e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo G da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: feature toggles com ciclo de vida ou N/A nomeado justificado por superfície, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 em cada classe obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados com valores estimados próprios deste repo, pré-mortem com 5 causas com mitigação, sinal ou decisão e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição testável e teste de porta falsa com hipótese, limiar definido antes, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada ESP-08 a ESP-14 de 2026-12-30 (13:30, frente A, práticas A196)
+
+Base relida no remoto antes da edição: `900440b95e6fae2097a53abee9a5b47d7b52904b`. ESP-10 PASSA em `docs/SLO.md` com queima em janelas longa e curta
+da página do treino. ESP-12 PASSA em `SECURITY.md`: causa raiz da
+injeção de caminho na ferramenta local e varredura de semelhantes.
+ESP-13 PASSA em `PRIVACY.md` sobre recordes do treino e capturas
+compartilhadas. ESP-14 PASSA em
+`src/game/__tests__/pares-a196.test.ts`, pares dos cinco parâmetros
+da pontuação. ESP-08 N/A: `docs/DESKTOP.md` é molde, sem aplicativo
+desktop entregue para macOS. ESP-09 N/A: sem dispositivo. ESP-11
+N/A: jogo local sem rota própria que mude estado.
+Sem declaração de conformidade integral da frota.

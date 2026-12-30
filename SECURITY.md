@@ -63,3 +63,19 @@ cenários prontos). Resumo operacional:
    há dado de usuário neste projeto), comunicar pelo canal público do repositório.
 5. **Registrar:** post-mortem curto no THREAT-MODEL (seção de incidentes) e
    teste de regressão na suíte.
+
+## Análise de causa raiz de vulnerabilidade (A196, ESP-12)
+
+Registro vivo no padrão SSDF RV.3 (NIST SP 800-218): vulnerabilidade
+confirmada ganha causa registrada além do sintoma, causas são
+relidas ao longo do tempo em busca de padrão, o restante do
+software é revisado em busca de semelhante da mesma classe com
+correção proativa e o processo muda quando a causa puder voltar.
+
+Caso já confirmado neste repositório: injeção de caminho no servidor local de elevação de interface, alerta CodeQL js/path-injection número 9 (commit 8426366). Causa raiz registrada:
+o caminho pedido era juntado à base sem resolver e conferir se o resultado continuava dentro dela, classe clássica de travessia em ferramenta local. Varredura de semelhantes feita a partir dele: os demais servidores e scripts locais que servem arquivo foram relidos pelo mesmo padrão, com leitura pelo descritor contra corrida de sistema de arquivos.
+Mudança de processo para a causa não voltar: ferramenta local que serve arquivo nasce com resolução, conferência de confinamento e teste de caminho fora da base recusado; alerta CodeQL novo registra classe e causa aqui antes de fechar. Toda
+correção nova de vulnerabilidade entra neste registro no mesmo
+commit da correção, com classe, causa, alcance da varredura e
+teste de regressão nomeado; correção sem causa registrada não
+fecha o caso.
