@@ -71,3 +71,25 @@ da pontuação. ESP-08 N/A: `docs/DESKTOP.md` é molde, sem aplicativo
 desktop entregue para macOS. ESP-09 N/A: sem dispositivo. ESP-11
 N/A: jogo local sem rota própria que mude estado.
 Sem declaração de conformidade integral da frota.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+O treino so funciona se o caso parecer mensagem de verdade e a
+explicacao ensinar o sinal certo; caso que ensina errado forma
+vitima confiante. Matriz desta passada:
+
+| Pratica | Veredito | Evidencia |
+| --- | --- | --- |
+| ESP-15 imagem responsiva | N/A | busca executada: img so em payload adversarial de teste e fuzz; nenhuma imagem de conteudo na pagina |
+| ESP-16 titulo por vista | PASSA | index.html intitula o treino do olho contra golpes; rodadas sao etapas da mesma tela |
+| ESP-17 excecao nao ignorada | PASSA | seis esperas da QA visual convertidas em aviso nomeado; check-links justificado |
+| ESP-18 ambiente documentado | PASSA | .env.example novo com variaveis de ferramenta e fuzz; .env ja protegido no .gitignore |
+| ESP-19 revisao de dependencia | PASSA | dependency review so em pull_request, fail-on-severity high, action fixada por SHA |
+| ESP-20 alerta acionavel | PASSA | criterio de chamado proprio em docs/SLO.md para o jogo publicado |
+| ESP-21 esquema de dados de modelo | N/A | sem treino, inferencia ou biblioteca de modelo; casos e sinais sao conteudo escrito e conferido |
+
+Espera de QA que falha em silencio vira captura errada aprovada:
+cada espera passou a avisar pelo nome quando nao se cumpre, para a
+conferencia nao carimbar tela que nao montou. Os casos do jogo sao
+texto autoral com sinais declarados, sem geracao por modelo, e o
+ambiente documentado cobre so ferramenta de conferencia e fuzz.

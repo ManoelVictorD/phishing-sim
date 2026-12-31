@@ -31,3 +31,12 @@ perdido), tempo até detectar e tempo até rearmar depois da
 recuperação; limiar sem essas quatro medidas revisadas na rotação
 de especialistas é considerado não calibrado. Fonte do método:
 Google SRE Workbook, capítulo 5, Alerting on SLOs.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-31)
+
+Chamado somente com o jogo publicado inacessivel ou marcando golpe
+como legitimo num caso, havendo correcao imediata (republicar,
+corrigir o caso, reverter) e gente treinando naquele periodo.
+Sonda que falha uma vez vira tarefa: acordar alguem por ruido faz
+o alerta de caso que ensina errado, justamente o que forma vitima,
+ser ouvido como exagero.
